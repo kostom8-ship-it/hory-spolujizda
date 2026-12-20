@@ -96,7 +96,7 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .dh h3 small{display:inline-block;vertical-align:middle;font:700 13px/1 Inter,sans-serif;color:#fff;background:var(--red);border-radius:999px;padding:6px 10px;margin-left:10px}
 .need{font-size:15px;color:var(--red);font-weight:700}
 .rides{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:16px}
-.ride{background:var(--card);border-radius:28px;padding:20px;display:grid;gap:12px;box-shadow:0 1px 0 var(--line),0 14px 34px -26px rgb(10 30 90/.6)}
+.ride{background:var(--card);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 0 var(--line),0 14px 34px -26px rgb(10 30 90/.6)}
 .rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
 .mc{width:58px;height:26px;flex:none}
 .rt{font:800 22px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.01em}
@@ -135,7 +135,7 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .pax li.mine small{color:#fff}
 .pax small{font-weight:400;color:var(--mut);margin-left:4px}
 .x{width:40px;height:40px;border:0;background:none;border-radius:50%;font-size:20px;line-height:1;color:var(--mut)}
-.ra{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
 .full{font-weight:800;color:var(--mut);padding:0 6px}
 .empty{margin-top:18px;background:var(--card);border-radius:24px;padding:28px 22px;display:grid;justify-items:start;gap:8px;box-shadow:0 1px 0 var(--line)}
 .empty .mc{width:96px;height:44px}
@@ -571,13 +571,13 @@ function drawMe(){
  const ids=[...P.keys()].sort(byName);
  el.innerHTML='<div class="me"><div><p class="hi">Kdo jsi?</p><p>'+(ids.length?'Klepni na sebe, nebo se zapiš.':'Zatím nikdo. Buď první!')+'</p>'+(ids.length?'<div class="chips">'+ids.map(id=>'<button class="chip" data-a="iam" data-id="'+esc(id)+'">'+esc(pname(id))+'</button>').join('')+'</div>':'')+'</div>'+(canWrite?'<button class="btn" data-a="wizme">'+(ids.length?'Nejsem tu, jedu taky':'Jedu taky')+'</button>':'')+'</div>';
 }
-const boxTag=b=>b==null?'':'<span class="bx'+(b?'':' off')+'"><svg aria-hidden="true"><use href="#rbox"/></svg>'+(b?'Střešní box':'Bez střešního boxu')+'</span>';
+const boxTag=(b,k)=>b==null?(k?'<span class="bx" aria-hidden="true" style="visibility:hidden"><svg><use href="#rbox"/></svg>box</span>':''):'<span class="bx'+(b?'':' off')+'"><svg aria-hidden="true"><use href="#rbox"/></svg>'+(b?'Střešní box':'Bez střešního boxu')+'</span>';
 function card([id,r]){
  const pax=seatsOf(id).sort((a,b)=>byName(a[1].person,b[1].person));
  const fr=free(id),dp=P.get(r.driver);
  const crew=dp?adultsOf(dp).slice(1).concat(dp.kids?[kidsTxt(dp.kids)]:[]):[];
  return '<article class="ride"><div class="rh"><span class="rt">'+esc(tm(r.time)||'čas?')+'</span><span class="rr">'+esc(route(r))+'</span><span class="fr'+(fr?'':' no')+'">'+(fr?fr+' '+pl(fr,'volné','volná','volných'):'Plno')+'</span></div>'
-  +'<div class="cv">'+boxTag(r.box)+carSVG(rideSeats(id),colOf(r),id)+'</div>'
+  +'<div class="cv">'+boxTag(r.box,1)+carSVG(rideSeats(id),colOf(r),id)+'</div>'
   +'<p class="rd">Řídí <b>'+esc(dp?dp.name:'?')+'</b>'+(crew.length?' + '+esc(crew.join(', ')):'')+(r.driver===me?' (vy)':'')+(r.note?'<br>'+esc(r.note):'')+'</p>'
   +(pax.length?'<ul class="pax">'+pax.map(([sid,s])=>{const p=P.get(s.person);return '<li'+(s.person===me?' class="mine"':'')+'>'+esc(disp(p))+(p?.kids?' <small>+ '+esc(kidsTxt(p.kids))+'</small>':'')+'</li>'}).join('')+'</ul>':'')
   +(canWrite?act(id,r,fr):'')
@@ -719,7 +719,7 @@ function updDir(x){
   const rs=[...R.entries()].filter(([,r])=>r.dir===d&&r.driver!==wz.pid).sort((a,b)=>((a[1].date===day?0:1)-(b[1].date===day?0:1))||(a[1].date+a[1].time).localeCompare(b[1].date+b[1].time));
   $(x+'List').innerHTML=rs.map(([id,r])=>{
    const fr=free(id)+(mine&&mine[1].ride===id?sn(mine[1]):0),dis=fr<size;
-   return '<label class="rc"><input type="radio" name="'+x+'r" value="'+esc(id)+'"'+(dis?' disabled':'')+'>'+mini(colOf(r))+'<span class="m"><b>'+esc(ds(r.date))+' · '+esc(tm(r.time)||'čas?')+' · '+esc(pname(r.driver))+'</b><small>'+esc(route(r))+(r.date!==day?' · jiný den než váš':'')+'</small></span><span class="fr">'+(dis?'nevejdete se':'volno '+fr)+'</span></label>';
+   return '<label class="rc"><input type="radio" name="'+x+'r" value="'+esc(id)+'"'+(dis?' disabled':'')+'>'+mini(colOf(r))+'<span class="m"><b>'+esc(ds(r.date))+' · '+esc(tm(r.time)||'čas?')+' · '+esc(pname(r.driver))+'</b><small>'+esc(route(r))+(r.box?' · střešní box':'')+(r.date!==day?' · jiný den než váš':'')+'</small></span><span class="fr">'+(dis?'nevejdete se':'volno '+fr)+'</span></label>';
   }).join('')+'<label class="rc"><input type="radio" name="'+x+'r" value=""><span class="m"><b>'+(rs.length?'Počkám na nabídku':'Zatím nikdo nejede, počkám')+'</b><small>Řidiči uvidí, že stopujete.</small></span></label>';
   setR(x+'r',cur);
   if(!rv(x+'r')&&cur!==null)setR(x+'r','');
