@@ -13,8 +13,8 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#eef4f9,#0d1828);--ink:light-dark(#13213a,#eef3f8);--mut:light-dark(#5b6a7e,#a3b1c4);--card:light-dark(#ffffff,#152338);--line:light-dark(#d3dfeb,#263a55);
---red:light-dark(#c8282e,#ec4c4f);--green:light-dark(#2c7a58,#4fb486);--blue:light-dark(#3f83c4,#7ab0e6);--cabin:light-dark(#e2edf7,#1c2f48);--navy:#13213a;--sky1:#86b6e2;--sky2:#d2e4f2;--hink:#13213a;
---c1:#22397c;--c2:#2c7a58;--c3:#6c819e;--c4:#d39a36;--c5:#c8282e;--c6:#1d2330;--c7:#b8c2cf;--c8:#4a8fd0}
+--red:light-dark(#c4392d,#e8553f);--green:light-dark(#2c7a58,#4fb486);--blue:light-dark(#3f83c4,#7ab0e6);--cabin:light-dark(#e2edf7,#1c2f48);--navy:#13213a;--sky1:#86b6e2;--sky2:#d2e4f2;--hink:#13213a;
+--c1:#22397c;--c2:#2c7a58;--c3:#6c819e;--c4:#d39a36;--c5:#c4392d;--c6:#1d2330;--c7:#b8c2cf;--c8:#4a8fd0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
@@ -35,10 +35,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav{display:flex;gap:32px;margin:0 auto}
 .nav a{color:var(--hink);text-decoration:none;font-size:15px;font-weight:700;padding:12px 0 6px;border-bottom:2px solid currentColor}
 .nav a:hover{color:var(--red)}
-.hc{max-width:620px;padding:clamp(28px,6vw,92px) 0 0}
-.badge{display:inline-block;background:#fff;color:var(--hink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;box-shadow:0 8px 20px -12px rgb(20 50 90/.55)}
-h1{font:600 clamp(42px,6.6vw,88px)/.96 Fraunces,Georgia,serif;margin:16px 0 0;letter-spacing:-.025em}
-.hero h1 em{color:#c8282e}
+.hc{max-width:620px;padding:clamp(40px,8vw,120px) 0 0}
+.hin{position:relative}
+.badge{display:inline-block;color:var(--hink);font-size:15px;font-weight:700}
+@media(min-aspect-ratio:1/1){.badge{position:absolute;top:14px;left:max(4vw,16px);line-height:1.55;padding:12px 0 6px}}
+h1{font:600 clamp(44px,7vw,96px)/.96 Fraunces,Georgia,serif;margin:0;letter-spacing:-.025em}
+@media(max-aspect-ratio:1/1){h1{margin-top:6px}}
+.hero h1 em{color:#c4392d}
 h1 em{font-style:italic;color:var(--red)}
 .lead{margin:0 auto;max-width:50ch;font-size:17px;opacity:.95}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(20px,2.4vw,30px)}
@@ -91,7 +94,8 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .seg small{font-weight:600;opacity:.7;margin-left:6px}
 .day{margin-top:clamp(28px,4vw,44px)}
 .dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
-.dh h3{margin:0;font:600 clamp(30px,4vw,40px)/1 Fraunces,Georgia,serif}
+.dh h3{margin:0;font:800 clamp(22px,2.6vw,28px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.015em}
+.dh h3 em{font-style:normal}
 .dh h3 small{display:inline-block;vertical-align:middle;font:700 13px/1 Inter,sans-serif;color:#fff;background:var(--red);border-radius:999px;padding:6px 10px;margin-left:10px}
 .need{font-size:15px;color:var(--red);font-weight:700}
 .rides{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:16px}
@@ -134,7 +138,7 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .pax li.mine small{color:#fff}
 .pax small{font-weight:400;color:var(--mut);margin-left:4px}
 .x{width:40px;height:40px;border:0;background:none;border-radius:50%;font-size:20px;line-height:1;color:var(--mut)}
-.ra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+.ra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:auto}
 .full{font-weight:800;color:var(--mut);padding:0 6px}
 .empty{margin-top:18px;background:var(--card);border-radius:24px;padding:28px 22px;display:grid;justify-items:start;gap:8px;box-shadow:0 1px 0 var(--line)}
 .empty .mc{width:96px;height:44px}
@@ -151,9 +155,9 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .tr.hd b{display:block;font-size:16px;color:var(--ink)}
 .tr.hd .today b{color:var(--red)}
 .trk{grid-column:2/-1;grid-row:1;align-self:stretch;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 1px),var(--line) calc(100%/7 - 1px) calc(100%/7))}
-.bar{grid-row:1;height:28px;margin:0 2px;border-radius:999px;background:var(--blue);display:flex;align-items:center;justify-content:space-between;padding:0 3px}
+.bar{grid-row:1;height:28px;margin:0 2px;border-radius:999px;background:var(--red);display:flex;align-items:center;justify-content:space-between;padding:0 3px}
 .bd{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.25);color:#fff;font-style:normal;font-weight:800;font-size:14px}
-.bd.no{background:var(--red)}
+.bd.no{background:#fff;color:var(--red)}
 .bd svg{width:15px;height:15px;fill:#fff}
 .nm{grid-row:1;grid-column:1;display:flex;align-items:center;flex-wrap:wrap;text-align:left;border:0;background:none;min-height:44px;padding:0 8px 0 0;font-weight:700;overflow-wrap:anywhere;line-height:1.2}
 .nm small{font-weight:400;color:var(--mut);margin-left:4px}
@@ -269,7 +273,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
   <div class="hdr"><nav class="nav" aria-label="Sekce"><a href="#jizdy">Auta</a><a href="#kdo">Kdo kdy</a></nav></div>
   <div class="hc">
    <span class="badge" id="cd">28. 12. – 3. 1.</span>
-   <h1>Kdo s kým <em>frčí</em><br>na hory.</h1>
+   <h1>Kdo s kým <em>frčí</em></h1>
    <div class="ctas"><button class="cta" id="cta1"><span id="cta1t">Jedu taky</span><i aria-hidden="true">+</i></button><a class="cta2" href="#jizdy">Kouknout na auta</a></div>
   </div>
  </div>
@@ -523,7 +527,7 @@ function drawMe(){
   return;
  }
  const ids=[...P.keys()].sort(byName);
- el.innerHTML='<div class="me"><div><p class="hi">Kdo jsi?</p><p>'+(ids.length?'Klepni na sebe, nebo se zapiš.':'Zatím nikdo. Buď první!')+'</p>'+(ids.length?'<div class="chips">'+ids.map(id=>'<button class="chip" data-a="iam" data-id="'+esc(id)+'">'+esc(pname(id))+'</button>').join('')+'</div>':'')+'</div>'+(canWrite?'<button class="btn" data-a="wizme">'+(ids.length?'Nejsem tu, jedu taky':'Jedu taky')+'</button>':'')+'</div>';
+ el.innerHTML='<div class="me"><div><p class="hi">Kdo jsi?</p>'+(ids.length?'':'<p>Zatím nikdo. Buď první!</p>')+(ids.length?'<div class="chips">'+ids.map(id=>'<button class="chip" data-a="iam" data-id="'+esc(id)+'">'+esc(pname(id))+'</button>').join('')+'</div>':'')+'</div>'+(canWrite?'<button class="btn" data-a="wizme">'+(ids.length?'Nejsem tu, jedu taky':'Jedu taky')+'</button>':'')+'</div>';
 }
 const boxTag=(b,k)=>b==null?(k?'<span class="bx" aria-hidden="true" style="visibility:hidden"><svg><use href="#rbox"/></svg>box</span>':''):'<span class="bx'+(b?'':' off')+'"><svg aria-hidden="true"><use href="#rbox"/></svg>'+(b?'Střešní box':'Bez střešního boxu')+'</span>';
 function card([id,r]){
