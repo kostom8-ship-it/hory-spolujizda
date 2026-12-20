@@ -142,6 +142,10 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .pax li.mine{background:var(--red);color:#fff}
 .pax li.mine small{color:#fff}
 .pax small{font-weight:400;color:var(--mut);margin-left:4px}
+.kd{display:inline-flex;align-items:center;gap:2px;vertical-align:-3px;font-weight:700}
+.kd svg{width:17px;height:17px;color:currentColor}
+.pax li.mine .kd,.pax li.mine small{color:#fff}
+.st2 .kidi{color:#fff}
 .x{width:40px;height:40px;border:0;background:none;border-radius:50%;font-size:20px;line-height:1;color:var(--mut)}
 .ra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:auto}
 .full{font-weight:800;color:var(--mut);padding:0 6px}
@@ -308,6 +312,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
 <circle cx="92" cy="43.5" r="8" fill="#161a22"/><circle cx="92" cy="43.5" r="3.4" fill="#cfd6e0"/>
 </symbol>
  <defs><linearGradient id="cgSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".16" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset=".84" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient><linearGradient id="cgGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2230"/><stop offset=".5" stop-color="#3b4b63"/><stop offset="1" stop-color="#1a2230"/></linearGradient></defs>
+ <symbol id="dud" viewBox="0 0 24 24"><circle cx="5.6" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="8.6" y="10.7" width="3" height="2.6" rx=".8" fill="currentColor"/><ellipse cx="12.9" cy="12" rx="2.4" ry="8" fill="currentColor"/><path d="M14.8 10.3C17.6 9.5 21.4 9.9 21.4 12s-3.8 2.5-6.6 1.7z" fill="currentColor" opacity=".8"/></symbol>
  <symbol id="rbox" viewBox="0 0 24 24"><path d="M2.5 13.2C2.5 10 6.7 8 12 8s9.5 2 9.5 5.2v.8h-19zM4 15.5h16v1.8H4zm2 1.8h2v2H6zm10 0h2v2h-2z"/></symbol>
  <symbol id="seat" viewBox="0 0 24 24"><path d="M6 2.5h4.5A2.5 2.5 0 0 1 13 5v8.5h4.5A2.5 2.5 0 0 1 20 16v3.5h-2V22h-2v-2.5H8V22H6v-2.5A2.5 2.5 0 0 1 3.5 17V5A2.5 2.5 0 0 1 6 2.5z"/></symbol>
  <symbol id="train" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h12a3 3 0 0 1 3 3v10a3 3 0 0 1-2.6 3l2.1 3.5h-2.4l-2-3.5H8l-2 3.5H3.6L5.6 18A3 3 0 0 1 3 15V5a3 3 0 0 1 3-3zm0 3v6h12V5zm1.5 8.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol>
@@ -453,6 +458,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const localIso=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const ini=n=>{const w=String(n).trim().split(/\s+/);const a=w[0]||'?';return (a[0]+(w[1]?w[1][0]:(a[1]||''))).toUpperCase()};
 const kidsTxt=k=>k+' '+pl(k,'dítě','děti','dětí');
+const kidsIco=k=>'<span class="kd" title="'+kidsTxt(k)+'"><svg aria-hidden="true"><use href="#dud"/></svg>'+(k>1?k:'')+'<span class="sr">'+kidsTxt(k)+'</span></span>';
 const rv=n=>document.querySelector('input[name="'+n+'"]:checked')?.value??'';
 const setR=(n,v)=>{const l=[...document.querySelectorAll('input[name="'+n+'"]')];l.forEach(x=>{x.checked=x.value===v})};
 
@@ -542,7 +548,7 @@ function carSVG(seats,color,rid){
  seats.forEach((st,k)=>{
   let x,y;if(k<2){x=xs(0);y=[21,81][k]}else{const i=1+Math.floor((k-2)/3),j=(k-2)%3;x=xs(i);y=[20,51,82][j]}
   const fr=st.c.indexOf('free')>=0&&rid&&canWrite;
-  s+='<g class="st2 '+st.c+'" transform="translate('+x+' '+y+')"'+(fr?' data-a="join" data-id="'+esc(rid)+'"':'')+'><title>'+esc(st.l)+'</title><rect class="hr" x="-3" y="8" width="5" height="10" rx="2"/><rect class="cu" width="34" height="26" rx="7"/><rect class="bk" x="0" y="1.5" width="9" height="23" rx="4"/><text x="21.5" y="17.5" text-anchor="middle">'+esc(st.t)+'</text></g>';
+  s+='<g class="st2 '+st.c+'" transform="translate('+x+' '+y+')"'+(fr?' data-a="join" data-id="'+esc(rid)+'"':'')+'><title>'+esc(st.l)+'</title><rect class="hr" x="-3" y="8" width="5" height="10" rx="2"/><rect class="cu" width="34" height="26" rx="7"/><rect class="bk" x="0" y="1.5" width="9" height="23" rx="4"/>'+(st.c.indexOf('kid')>=0?'<use href="#dud" class="kidi" x="12" y="3" width="20" height="20"/>':'<text x="21.5" y="17.5" text-anchor="middle">'+esc(st.t)+'</text>')+'</g>';
  });
  return s+'</svg>';
 }
@@ -596,11 +602,11 @@ const boxTag=(b,k)=>b==null?(k?'<span class="bx" aria-hidden="true" style="visib
 function card([id,r]){
  const pax=seatsOf(id).sort((a,b)=>byName(a[1].person,b[1].person));
  const fr=free(id),dp=P.get(r.driver);
- const crew=dp?adultsOf(dp).slice(1).concat(dp.kids?[kidsTxt(dp.kids)]:[]):[];
+ const crew=dp?adultsOf(dp).slice(1):[];
  return '<article class="ride"><div class="rh"><span class="rt">'+esc(tm(r.time)||'čas?')+'</span><span class="rr">'+esc(route(r))+'</span><span class="fr'+(fr?'':' no')+'">'+(fr?fr+' '+pl(fr,'volné','volná','volných'):'Plno')+'</span></div>'
   +'<div class="cv">'+boxTag(r.box,1)+carSVG(rideSeats(id),colOf(r),id)+'</div>'
-  +'<p class="rd">Řídí <b>'+esc(dp?dp.name:'?')+'</b>'+(crew.length?' + '+esc(crew.join(', ')):'')+(r.driver===me?' (vy)':'')+(r.note?'<br>'+esc(r.note):'')+'</p>'
-  +(pax.length?'<ul class="pax">'+pax.map(([sid,s])=>{const p=P.get(s.person);return '<li'+(s.person===me?' class="mine"':'')+'>'+esc(disp(p))+(p?.kids?' <small>+ '+esc(kidsTxt(p.kids))+'</small>':'')+'</li>'}).join('')+'</ul>':'')
+  +'<p class="rd">Řídí <b>'+esc(dp?dp.name:'?')+'</b>'+(crew.length?' + '+esc(crew.join(', ')):'')+(dp?.kids?' + '+kidsIco(dp.kids):'')+(r.driver===me?' (vy)':'')+(r.note?'<br>'+esc(r.note):'')+'</p>'
+  +(pax.length?'<ul class="pax">'+pax.map(([sid,s])=>{const p=P.get(s.person);return '<li'+(s.person===me?' class="mine"':'')+'>'+esc(disp(p))+(p?.kids?' <small>+ '+kidsIco(p.kids)+'</small>':'')+'</li>'}).join('')+'</ul>':'')
   +(canWrite?act(id,r,fr):'')
   +'</article>';
 }
@@ -921,7 +927,7 @@ function openJoin(rid){
  $('jList').innerHTML=ids.map(id=>{
   const p=P.get(id),s=stat(id,r.dir),back=r.dir==='tam'&&!!driveOf(id,'zpet'),dis=s.k==='drive'||(s.k==='seat'&&s.id===rid)||back;
   const why=s.k==='drive'?'řídí':back?'zpět řídí vlastní auto':s.k==='seat'?(s.id===rid?'už tu sedí':'teď jede s '+pname(R.get(s.id)?.driver)+', přesedne'):'';
-  return '<label class="chk"><input type="checkbox" id="j-'+esc(id)+'" value="'+esc(id)+'"'+(dis?' disabled':'')+(!dis&&id===me?' checked':'')+'><span>'+esc(disp(p))+(p.kids?' + '+esc(kidsTxt(p.kids)):'')+(why?'<small>'+esc(why)+'</small>':'')+'</span></label>';
+  return '<label class="chk"><input type="checkbox" id="j-'+esc(id)+'" value="'+esc(id)+'"'+(dis?' disabled':'')+(!dis&&id===me?' checked':'')+'><span>'+esc(disp(p))+(p.kids?' + '+kidsIco(p.kids):'')+(why?'<small>'+esc(why)+'</small>':'')+'</span></label>';
  }).join('');
  updJ();$('dJ').showModal();
 }
