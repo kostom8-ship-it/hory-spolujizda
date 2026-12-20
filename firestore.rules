@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Zápis povolen jen do konce výletu (pak už jen čtení)
+    function open() { return request.time < timestamp.date(2027, 2, 1); }
+    function txt(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+
+    match /people/{id} {
+      allow read: if true;
+      allow delete: if open();
+      allow create, update: if open()
+        && request.resource.data.keys().hasOnly(['name', 'name2', 'kids', 'arr', 'lv', 'ownT', 'ownZ', 'updated'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && txt(request.resource.data, 'name', 30) && txt(request.resource.data, 'name2', 30)
+        && request.resource.data.kids is int && request.resource.data.kids >= 0 && request.resource.data.kids <= 6;
+    }
+
+    match /rides/{id} {
+      allow read: if true;
+      allow delete: if open();
+      allow create, update: if open()
+        && request.resource.data.keys().hasOnly(['driver', 'dir', 'date', 'time', 'from', 'seats', 'note', 'created', 'lock'])
+        && request.resource.data.dir in ['tam', 'zpet']
+        && request.resource.data.seats is int && request.resource.data.seats >= 1 && request.resource.data.seats <= 8
+        && txt(request.resource.data, 'from', 60) && txt(request.resource.data, 'note', 140);
+    }
+
+    match /seats/{id} {
+      allow read: if true;
+      allow delete: if open();
+      allow create, update: if open()
+        && request.resource.data.keys().hasOnly(['ride', 'person', 'n', 'created'])
+        && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 9;
+    }
+  }
+}

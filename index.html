@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spolujízda na hory</title>
+<meta name="description" content="Zapiš se za půl minuty. Řídíš? Nabídni místa. Neřídíš? Přisedni si.">
+<meta property="og:title" content="Kdo s kým frčí na hory · 28. 12. – 3. 1.">
+<meta property="og:description" content="Zapiš se za půl minuty. Řídíš? Nabídni místa. Neřídíš? Přisedni si.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f6fc,#0a0f1d);--ink:light-dark(#0d1424,#eef2fb);--mut:light-dark(#5b6782,#9aa6c2);--card:light-dark(#fff,#141b2d);--line:light-dark(#dde4ef,#29334d);
+--yel:#ffc21a;--red:light-dark(#d6402b,#ff6a52);--blue:light-dark(#2464d9,#4f7ef0);--cabin:light-dark(#eef3fb,#1c2640);
+--c1:#22397c;--c2:#2f7d57;--c3:#6c819e;--c4:#d39a36;--c5:#c43d2d;
+--sky1:light-dark(#0c4fc8,#040b22);--sky2:light-dark(#2b7de8,#0f2760);--sky3:light-dark(#9ccaf7,#2a4a8c);
+--cloud:light-dark(#fff,#22366a);--ridge:light-dark(#a9cbf3,#263d6b);--snow:light-dark(#f7fbff,#c3d1ec);--snowsh:light-dark(#c9daf3,#8299c4);--gully:light-dark(#dce8f8,#a5b7da);
+--rock1:light-dark(#5583d2,#2a4680);--rock2:light-dark(#2d5aa8,#182c58);--forest:light-dark(#1f4e6a,#0a1f32);--g1:light-dark(#e6effb,#172241);--g2:light-dark(#f2f6fc,#0a0f1d);
+--street:light-dark(#fbfdff,#202d4c);--track:light-dark(#c3d2ea,#33456b);--hs:light-dark(#fbfdff,#c3d1ec);--hs2:light-dark(#d9e4f4,#8ea3c9);--win:light-dark(#a9cdf2,#ffd56b);
+--post:light-dark(#1d2433,#0b1020);--pine:light-dark(#1f5a48,#103327);
+--hc1:light-dark(#2e8c8a,#1d5c5b);--hc2:light-dark(#d6a043,#8c6a2c);--hc3:light-dark(#c46a42,#82462c);--hc4:light-dark(#e9d8b4,#8f846c);--hc5:light-dark(#b44b3b,#7a3328);
+--p1:#d6402b;--p2:#2f7d57;--p3:#ffc21a;--p4:#22397c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.scroll{overflow-x:auto}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,var(--sky1),var(--sky2) 45%,var(--sky3));color:#fff;overflow:hidden}
+.hin{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:14px max(4vw,16px) 0}
+.hdr{display:flex;align-items:center;gap:10px;min-height:48px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+.brand svg{width:30px;height:30px;fill:#fff}
+.nav{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.3);margin:0 auto}
+.nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px}
+.nav a:hover{background:rgb(255 255 255/.18)}
+@media(max-width:560px){.nav{display:none}.brand{margin-right:auto}}
+.hc{text-align:center;max-width:760px;margin:0 auto;padding:clamp(28px,6vw,60px) 0 0}
+.badge{display:inline-block;background:rgb(255 255 255/.16);border:1px solid rgb(255 255 255/.3);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+h1{font:400 clamp(44px,8vw,74px)/1 "DM Serif Display",Georgia,serif;margin:18px 0 14px;text-shadow:0 2px 24px rgb(0 30 90/.25)}
+h1 em{font-style:italic}
+.lead{margin:0 auto;max-width:50ch;font-size:17px;opacity:.95}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.cta{min-height:54px;display:inline-flex;align-items:center;gap:14px;padding:0 8px 0 24px;border-radius:999px;border:0;background:var(--yel);color:#0d1424;font-weight:700;font-size:16px;box-shadow:0 10px 30px -12px rgb(0 0 0/.45)}
+.cta i{width:38px;height:38px;border-radius:50%;background:#0d1424;color:var(--yel);display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:600}
+.cta2{min-height:54px;display:inline-flex;align-items:center;padding:0 24px;border-radius:999px;border:1.5px solid rgb(255 255 255/.75);color:#fff;text-decoration:none;font-weight:600}
+.scene{display:block;width:100%;height:clamp(340px,44vw,620px);margin-top:-16px}
+
+.sum{position:relative;z-index:2;max-width:1240px;margin:-40px auto 0;padding:0 max(4vw,16px)}
+.sumc{list-style:none;margin:0;background:var(--card);border-radius:28px;padding:26px 8px 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px;box-shadow:0 30px 60px -36px rgb(10 30 90/.7)}
+.sumc li{padding:0 clamp(14px,2.4vw,28px);border-left:1px solid var(--line)}
+.sumc li:first-child{border-left:0}
+.sumc b{display:block;font:400 clamp(44px,6.4vw,68px)/.9 "DM Serif Display",Georgia,serif;letter-spacing:-.01em}
+.sumc span{display:block;font-size:14px;color:var(--mut);margin-top:10px;line-height:1.3}
+.sumc .hot b{color:var(--red)}
+.st{max-width:1240px;margin:14px auto 0;padding:10px 16px;text-align:center;background:var(--cabin);border-radius:14px;font-weight:600}
+.st:empty{display:none}
+
+h2{font:400 clamp(44px,7vw,72px)/.95 "DM Serif Display",Georgia,serif;margin:0;letter-spacing:-.015em}
+.kick{margin:10px 0 0;font-size:17px;color:var(--mut);max-width:46ch}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 20px;margin-bottom:8px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--yel);color:#0d1424;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.link{background:none;border:0;color:var(--blue);font-weight:700;justify-self:start;min-height:44px;padding:0;text-align:left}
+.link.red{color:var(--red)}
+.none{color:var(--mut);margin:12px 0 0}
+
+/* me */
+#meB{padding-bottom:0}
+.me{background:var(--card);border-radius:28px;padding:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;box-shadow:0 1px 0 var(--line)}
+.me p{margin:0}
+.hi{font:400 clamp(34px,4.8vw,48px)/1 "DM Serif Display",Georgia,serif;letter-spacing:-.01em}
+.when{color:var(--mut);margin-top:8px!important}
+.link.sm{min-height:0;font-size:inherit;font-weight:600;color:var(--mut);text-decoration:underline;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;background:var(--cabin);border:0;font-weight:600;font-size:15px}
+.chip.no{background:var(--red);color:#fff}
+.chip svg{width:18px;height:18px;fill:currentColor}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+
+/* rides */
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:none;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg small{font-weight:600;opacity:.7;margin-left:6px}
+.day{margin-top:clamp(28px,4vw,44px)}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+.dh h3{margin:0;font:400 clamp(30px,4vw,40px)/1 "DM Serif Display",Georgia,serif}
+.dh h3 small{display:inline-block;vertical-align:middle;font:700 13px/1 Inter,sans-serif;color:#0d1424;background:var(--yel);border-radius:999px;padding:6px 10px;margin-left:10px}
+.need{font-size:15px;color:var(--red);font-weight:700}
+.rides{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:16px}
+.ride{background:var(--card);border-radius:28px;padding:20px;display:grid;gap:12px;box-shadow:0 1px 0 var(--line),0 14px 34px -26px rgb(10 30 90/.6)}
+.rh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.rh>div:last-child{flex-basis:100%}
+.mc{width:58px;height:26px;flex:none}
+.rt{font:400 46px/.9 "DM Serif Display",Georgia,serif;letter-spacing:-.01em}
+.rr{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.rd{color:var(--mut)}
+.rd b{color:var(--ink)}
+.rn{font-size:15px;background:var(--cabin);border-radius:12px;padding:8px 12px;overflow-wrap:anywhere}
+.cv{display:grid;justify-items:center;gap:4px;background:var(--cabin);border-radius:18px;padding:14px 10px 10px}
+.cv p{margin:0;font-size:14px;color:var(--mut);font-weight:600}
+.cv p b{color:var(--ink)}
+.car2{display:block;max-width:100%;height:auto;overflow:visible}
+.st2 rect{fill:var(--blue)}
+.st2 .bk{fill:#000;opacity:.2}
+.st2 text{fill:#fff;font:800 11px Inter,sans-serif}
+.st2.kid text{font-size:9px;font-weight:700}
+.st2.kid rect:first-of-type{opacity:.75}
+.st2.drv rect:first-of-type{fill:#0d1424}
+.st2.fam rect:first-of-type{fill:#46506a}
+.st2.free rect:first-of-type{fill:#fff3c4;stroke:#0d1424;stroke-width:1.5;stroke-dasharray:4 3}
+.st2.free .bk{opacity:.1}
+.st2.free text{fill:#0d1424;font-size:16px}
+.st2.free[data-a]{cursor:pointer}
+.st2.over rect:first-of-type{fill:var(--red)}
+.st2.new rect:first-of-type{fill:var(--yel);stroke:#0d1424;stroke-width:2}
+.st2.new text{fill:#0d1424}
+.here{font-weight:800;color:var(--blue);padding:0 4px}
+.pax{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.pax li{display:inline-flex;align-items:center;background:var(--cabin);border-radius:999px;padding-left:12px;font-weight:600;font-size:15px;min-height:40px}
+.pax li{padding-right:12px}
+.pax li.mine{background:var(--yel);color:#0d1424}
+.pax li.mine small{color:#0d1424}
+.pax small{font-weight:400;color:var(--mut);margin-left:4px}
+.x{width:40px;height:40px;border:0;background:none;border-radius:50%;font-size:20px;line-height:1;color:var(--mut)}
+.ra{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.full{font-weight:800;color:var(--mut);padding:0 6px}
+.empty{margin-top:18px;background:var(--card);border-radius:24px;padding:28px 22px;display:grid;justify-items:start;gap:8px;box-shadow:0 1px 0 var(--line)}
+.empty .mc{width:96px;height:44px}
+.empty h3{margin:0;font:400 26px/1.1 "DM Serif Display",Georgia,serif}
+.empty p{margin:0 0 6px;color:var(--mut)}
+
+/* timeline */
+.end{text-align:center;padding:clamp(48px,8vw,96px) 16px 24px}
+.end p{margin:0;font:400 clamp(30px,5vw,52px)/1.05 "DM Serif Display",Georgia,serif;color:var(--mut)}
+.end em{color:var(--ink)}
+.tl{--c:minmax(96px,170px) repeat(7,minmax(32px,1fr));margin-top:14px;background:var(--card);border-radius:24px;padding:8px 14px 12px;min-width:340px;box-shadow:0 1px 0 var(--line)}
+.tr{display:grid;grid-template-columns:var(--c);align-items:center;min-height:46px;border-top:1px solid var(--line)}
+.tr.hd{border:0;min-height:44px;font-size:13px;color:var(--mut);text-align:center;line-height:1.1}
+.tr.hd b{display:block;font-size:16px;color:var(--ink)}
+.tr.hd .today b{color:var(--red)}
+.trk{grid-column:2/-1;grid-row:1;align-self:stretch;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 1px),var(--line) calc(100%/7 - 1px) calc(100%/7))}
+.bar{grid-row:1;height:28px;margin:0 2px;border-radius:999px;background:var(--blue);display:flex;align-items:center;justify-content:space-between;padding:0 3px}
+.bd{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.25);color:#fff;font-style:normal;font-weight:800;font-size:14px}
+.bd.no{background:var(--red)}
+.bd svg{width:15px;height:15px;fill:#fff}
+.nm{grid-row:1;grid-column:1;display:flex;align-items:center;flex-wrap:wrap;text-align:left;border:0;background:none;min-height:44px;padding:0 8px 0 0;font-weight:700;overflow-wrap:anywhere;line-height:1.2}
+.nm small{font-weight:400;color:var(--mut);margin-left:4px}
+.cnt{text-align:center}
+.cnt b{font:400 26px "DM Serif Display",Georgia,serif}
+.cnt .nm{font-size:14px;color:var(--mut);font-weight:600}
+
+.toast{position:fixed;z-index:20;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:14px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 32px);font-weight:600}
+.toast button{background:none;border:0;color:var(--bg);font-weight:800;text-decoration:underline;min-height:40px;padding:0 10px}
+
+/* dialogs */
+dialog{border:0;border-radius:26px;padding:0;width:min(560px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgb(0 0 0/.55)}
+dialog::backdrop{background:rgb(8 18 50/.6)}
+dialog form{padding:20px 22px 22px;display:grid;gap:16px}
+dialog h2{font-size:32px}
+.wtop{display:flex;align-items:center;gap:12px}
+.prog{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:25%;background:var(--yel)}
+@media(prefers-reduced-motion:no-preference){.prog i{transition:width .25s}}
+.xbtn{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--cabin);font-size:22px;line-height:1}
+.mut{color:var(--mut);margin:0}
+.wstep{display:grid;gap:16px}
+.f{display:grid;gap:6px;font-weight:700;font-size:14px}
+.f .o{font-weight:400;color:var(--mut)}
+input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--ink)}
+.chk small{color:var(--mut);font-weight:400;margin-left:6px}
+.step{display:inline-flex;align-items:center;gap:8px}
+.sb{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:24px;font-weight:600;line-height:1}
+.step input{width:70px;text-align:center;font-size:22px;font-weight:800;padding:0 4px;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dc{position:relative;display:block}
+.dc input{position:absolute;opacity:0;pointer-events:none}
+.dc span{display:grid;place-items:center;min-height:58px;border-radius:14px;border:1.5px solid var(--line);font-size:12px;font-weight:600;color:var(--mut);line-height:1.15;cursor:pointer}
+.dc span b{font-size:19px;color:var(--ink)}
+.dc input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dc input:checked+span b{color:var(--bg)}
+.dc input:disabled+span{opacity:.3;cursor:not-allowed}
+.dc input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choice{position:relative;display:grid;gap:2px;justify-items:start;align-content:start;padding:14px;border-radius:18px;border:1.5px solid var(--line);cursor:pointer;min-height:112px}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice svg{width:30px;height:30px;fill:currentColor;margin-bottom:6px}
+.choice b{font-size:16px;line-height:1.2}
+.choice span{font-size:13px;color:var(--mut);line-height:1.3}
+.choice:has(input:checked){border-color:#0d1424;background:var(--yel);color:#0d1424}
+.choice:has(input:checked) span{color:#0d1424}
+.choice:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:480px){.choices{grid-template-columns:1fr}.choice{min-height:0;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.choice svg{grid-row:span 2;margin:0}}
+.panel{display:grid;gap:16px;padding:16px;border-radius:18px;background:var(--cabin)}
+.rlist{display:grid;gap:8px}
+.rc{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;min-height:60px}
+.rc input{position:absolute;opacity:0;pointer-events:none}
+.rc:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.rc:has(input:disabled){opacity:.45;cursor:not-allowed}
+.rc:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.rc .m{flex:1;font-weight:400}
+.rc .m b{display:block;font-weight:700}
+.rc .m small{color:var(--mut);font-size:14px}
+.rc .fr{font-weight:800;white-space:nowrap}
+.prev{display:grid;justify-items:center;gap:6px;background:var(--card);border-radius:16px;padding:14px 10px 10px}
+.prev p{margin:0;font-size:14px;color:var(--mut);text-align:center}
+.warn{margin:0;color:var(--red);font-weight:700}
+.warn:empty{display:none}
+.foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+.foot .btn{min-width:110px;min-height:50px}
+.foot .del{margin-right:auto;color:var(--red);border-color:currentColor}
+
+@media(max-width:600px){
+ .sumc{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sum{margin-top:-20px}
+ .sumc li:nth-child(3){border-left:0}
+ .sum{margin-top:-20px}
+ .rt{font-size:40px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="car" viewBox="0 0 24 24"><path d="M2.5 16.2v-3.6A2.6 2.6 0 0 1 5 10l1.9-3.7A2.2 2.2 0 0 1 8.8 5.1h6.4a2.2 2.2 0 0 1 1.9 1.2L19 10a2.6 2.6 0 0 1 2.5 2.6v3.6zM8.4 10h7.2l-1.3-2.6a.6.6 0 0 0-.5-.3H10.2a.6.6 0 0 0-.5.3z"/><circle cx="7" cy="16.6" r="2.3"/><circle cx="17" cy="16.6" r="2.3"/></symbol>
+ <symbol id="ok" viewBox="0 0 24 24"><path d="M9.4 17.6 4 12.2l1.8-1.8 3.6 3.6 8.8-8.8 1.8 1.8z"/></symbol>
+ <symbol id="seat" viewBox="0 0 24 24"><path d="M6 2.5h4.5A2.5 2.5 0 0 1 13 5v8.5h4.5A2.5 2.5 0 0 1 20 16v3.5h-2V22h-2v-2.5H8V22H6v-2.5A2.5 2.5 0 0 1 3.5 17V5A2.5 2.5 0 0 1 6 2.5z"/></symbol>
+ <symbol id="train" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h12a3 3 0 0 1 3 3v10a3 3 0 0 1-2.6 3l2.1 3.5h-2.4l-2-3.5H8l-2 3.5H3.6L5.6 18A3 3 0 0 1 3 15V5a3 3 0 0 1 3-3zm0 3v6h12V5zm1.5 8.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol>
+</svg>
+
+<header class="hero" id="top">
+ <div class="hin">
+  <div class="hdr"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#car"/></svg>Spolujízda</a><nav class="nav" aria-label="Sekce"><a href="#jizdy">Auta</a><a href="#kdo">Kdo kdy</a></nav></div>
+  <div class="hc">
+   <span class="badge" id="cd">28. 12. – 3. 1.</span>
+   <h1>Kdo s kým <em>frčí</em><br>na hory.</h1>
+   <p class="lead">Zapiš se za půl minuty. Řídíš? Nabídni místa. Neřídíš? Přisedni si.</p>
+   <div class="ctas"><button class="cta" id="cta1"><span id="cta1t">Jedu taky</span><i aria-hidden="true">+</i></button><a class="cta2" href="#jizdy">Kouknout na auta</a></div>
+  </div>
+ </div>
+<svg class="scene" viewBox="0 280 1440 610" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<clipPath id="mclip"><path d="M110 720C300 660 470 545 600 402C652 344 692 300 720 298C748 300 788 344 840 402C970 545 1140 660 1330 720Z"/></clipPath>
+<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient>
+<linearGradient id="rk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--rock1)"/><stop offset="1" style="stop-color:var(--rock2)"/></linearGradient>
+<symbol id="house" viewBox="0 0 120 110">
+<rect x="8" y="42" width="104" height="68" fill="currentColor"/>
+<rect x="76" y="42" width="36" height="68" fill="#06102a" opacity=".14"/>
+<rect x="8" y="46" width="104" height="5" fill="#06102a" opacity=".2"/>
+<rect x="84" y="14" width="9" height="20" fill="#6e4334"/><path d="M82 15h13v-3c-2-2-11-2-13 0z" style="fill:var(--hs)"/>
+<path d="M0 47C0 41 4 39 9 37L60 9 111 37C116 39 120 41 120 47Z" style="fill:var(--hs)"/>
+<path d="M60 9 111 37C116 39 120 41 120 47H62Z" style="fill:var(--hs2)"/>
+<g style="fill:var(--win)"><rect x="19" y="57" width="16" height="17" rx="2"/><rect x="52" y="57" width="16" height="17" rx="2"/><rect x="85" y="57" width="16" height="17" rx="2"/><rect x="18" y="91" width="18" height="19" rx="1"/><rect x="84" y="91" width="18" height="19" rx="1"/></g>
+<rect x="51" y="90" width="18" height="20" fill="#3b2a24"/>
+<path d="M3 80H117V87H3Z" style="fill:var(--hs)"/><path d="M3 85H117V88H3Z" style="fill:var(--hs2)"/>
+<g fill="#06102a" opacity=".35"><rect x="10" y="88" width="3" height="22"/><rect x="45" y="88" width="3" height="22"/><rect x="72" y="88" width="3" height="22"/><rect x="107" y="88" width="3" height="22"/></g>
+</symbol>
+<symbol id="lamp" viewBox="0 0 20 120"><rect x="9" y="18" width="2.4" height="102" style="fill:var(--post)"/><rect x="4" y="6" width="12" height="14" rx="2" style="fill:var(--post)"/><rect x="6" y="8" width="8" height="10" rx="1" style="fill:var(--win)"/><path d="M3 7h14c0-3-3-6-7-6S3 4 3 7z" style="fill:var(--hs)"/></symbol>
+<symbol id="vcar" viewBox="0 0 120 54">
+<ellipse cx="61" cy="51" rx="54" ry="3.2" fill="#0a1a44" opacity=".18"/>
+<path d="M6 37C6 29 12 26.5 22 25.5L35 24.5C39 14.5 47 10 60 10S81 14.5 87 24.5L100 25.5C110 26.5 116 29.5 116 37V40.5C116 42.5 114.5 43.5 112.5 43.5H9.5C7.5 43.5 6 42.5 6 40.5Z" fill="currentColor"/>
+<path d="M6 36.5H116V40.5C116 42.5 114.5 43.5 112.5 43.5H9.5C7.5 43.5 6 42.5 6 40.5Z" fill="#06102a" opacity=".22"/>
+<path d="M36.5 23.5C40.5 14.5 48 11.6 60 11.6S80 14.5 85.5 23.5" fill="none" stroke="#fff" stroke-width="1.4" opacity=".4"/>
+<path d="M42 24.5C44 17 50 14.5 58.5 14.5V24.5ZM62.5 24.5V14.5C71 14.5 77 17 80.5 24.5Z" fill="#d9e8ff"/>
+<path d="M42 24.5C44 17 50 14.5 58.5 14.5V18C52 18.5 47 20 44.5 24.5Z" fill="#fff" opacity=".55"/>
+<path d="M47 11.3C53 8.6 67 8.6 73 11.3C67 12.6 53 12.6 47 11.3Z" fill="#fff"/>
+<rect x="1.5" y="36.5" width="9" height="3.2" rx="1.6" fill="#e4e9f1"/><rect x="111" y="36.5" width="8" height="3.2" rx="1.6" fill="#e4e9f1"/>
+<circle cx="112.6" cy="31" r="2.3" fill="#fff4c2"/>
+<circle cx="30" cy="43.5" r="8" fill="#161a22"/><circle cx="30" cy="43.5" r="3.4" fill="#cfd6e0"/>
+<circle cx="92" cy="43.5" r="8" fill="#161a22"/><circle cx="92" cy="43.5" r="3.4" fill="#cfd6e0"/>
+</symbol>
+</defs>
+<g style="fill:var(--cloud)"><path d="M30 470a30 30 0 0 1 32-30 42 42 0 0 1 76-12 30 30 0 0 1 50 12 24 24 0 0 1 22 30z"/><path d="M1220 430a26 26 0 0 1 28-26 38 38 0 0 1 68-10 28 28 0 0 1 46 12 22 22 0 0 1 20 24z"/><path d="M300 380a18 18 0 0 1 20-18 26 26 0 0 1 46-6 18 18 0 0 1 32 24z" opacity=".7"/></g>
+<path style="fill:var(--ridge)" d="M0 650C110 600 210 592 320 556C410 590 500 618 580 660V720H0Z"/>
+<path style="fill:var(--ridge)" d="M860 660C950 612 1050 582 1150 552C1250 588 1350 584 1440 604V720H860Z"/>
+<path style="fill:var(--snow)" opacity=".85" d="M320 556C300 563 282 570 262 578L278 576 290 584 304 574 318 582 333 572 350 578C340 570 330 562 320 556ZM1150 552C1128 559 1108 567 1086 576L1102 573 1114 582 1129 571 1144 580 1158 570 1176 576C1168 566 1160 558 1150 552Z"/>
+<path fill="url(#rk)" d="M110 720C300 660 470 545 600 402C652 344 692 300 720 298C748 300 788 344 840 402C970 545 1140 660 1330 720Z"/>
+<g clip-path="url(#mclip)">
+<path style="fill:var(--snow)" d="M0 280H1440V575L1110 575C1080 575 1068 602 1042 596C1016 590 1004 622 974 610C948 600 934 636 904 622C878 610 862 652 832 636C806 622 792 662 762 644C740 631 730 668 704 652C680 637 664 672 638 652C612 634 598 662 572 638C548 616 530 644 506 620C482 598 466 620 444 598C422 576 396 592 374 575L0 575Z"/>
+<path style="fill:var(--snowsh)" d="M720 290C736 380 760 470 792 560C812 620 842 672 872 730H1440V280Z" opacity=".9"/>
+<g fill="none" style="stroke:var(--gully)" stroke-width="3" stroke-linecap="round"><path d="M716 320C708 390 694 460 684 530"/><path d="M732 318C752 380 780 440 812 500"/><path d="M700 332C672 386 636 432 604 470"/><path d="M744 340C790 396 850 450 900 500"/><path d="M690 350C650 420 600 470 548 520"/></g>
+</g>
+<path d="M600 402C652 344 692 300 720 298" fill="none" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+<rect x="0" y="714" width="1440" height="20" style="fill:var(--forest)"/>
+<path style="fill:var(--forest)" d="M-19 724L-10 692L-1 724ZM-6 724L2 682L10 724ZM-1 724L11 676L23 724ZM8 724L20 691L32 724ZM20 724L29 686L38 724ZM27 724L38 700L49 724ZM41 724L50 700L59 724ZM48 724L59 685L70 724ZM56 724L68 676L80 724ZM65 724L77 695L89 724ZM74 724L86 684L98 724ZM89 724L98 701L107 724ZM98 724L107 685L116 724ZM109 724L118 689L127 724ZM119 724L131 699L143 724ZM133 724L142 685L151 724ZM139 724L151 684L163 724ZM155 724L165 696L175 724ZM166 724L174 685L182 724ZM175 724L187 701L199 724ZM185 724L197 687L209 724ZM199 724L209 678L219 724ZM210 724L221 684L232 724ZM223 724L232 693L241 724ZM238 724L247 697L256 724ZM246 724L256 684L266 724ZM259 724L269 687L279 724ZM273 724L283 688L293 724ZM288 724L296 700L304 724ZM300 724L309 689L318 724ZM315 724L324 692L333 724ZM328 724L336 689L344 724ZM338 724L350 700L362 724ZM353 724L363 677L373 724ZM364 724L374 680L384 724ZM375 724L387 687L399 724ZM394 724L402 688L410 724ZM407 724L417 700L427 724ZM421 724L429 680L437 724ZM428 724L438 679L448 724ZM441 724L452 684L463 724ZM452 724L463 680L474 724ZM469 724L477 691L485 724ZM480 724L489 691L498 724ZM491 724L502 699L513 724ZM501 724L511 696L521 724ZM512 724L521 679L530 724ZM522 724L533 690L544 724ZM531 724L542 697L553 724ZM544 724L554 685L564 724ZM553 724L564 676L575 724ZM569 724L579 685L589 724ZM583 724L593 689L603 724ZM598 724L607 690L616 724ZM608 724L617 700L626 724ZM618 724L627 695L636 724ZM624 724L636 687L648 724ZM636 724L646 694L656 724ZM644 724L655 698L666 724ZM656 724L668 691L680 724ZM672 724L681 692L690 724ZM683 724L695 686L707 724ZM701 724L709 681L717 724ZM709 724L721 678L733 724ZM722 724L733 690L744 724ZM734 724L745 699L756 724ZM751 724L759 690L767 724ZM760 724L769 700L778 724ZM773 724L781 697L789 724ZM784 724L792 683L800 724ZM789 724L801 702L813 724ZM803 724L811 685L819 724ZM814 724L822 683L830 724ZM819 724L831 696L843 724ZM833 724L843 698L853 724ZM844 724L854 683L864 724ZM858 724L866 699L874 724ZM870 724L881 687L892 724ZM883 724L893 687L903 724ZM894 724L902 698L910 724ZM906 724L916 692L926 724ZM919 724L928 676L937 724ZM932 724L941 702L950 724ZM945 724L954 691L963 724ZM960 724L968 685L976 724ZM973 724L983 686L993 724ZM987 724L997 700L1007 724ZM1001 724L1010 691L1019 724ZM1012 724L1021 678L1030 724ZM1022 724L1034 685L1046 724ZM1036 724L1045 682L1054 724ZM1049 724L1058 677L1067 724ZM1062 724L1073 695L1084 724ZM1078 724L1087 677L1096 724ZM1086 724L1097 686L1108 724ZM1100 724L1108 679L1116 724ZM1107 724L1117 677L1127 724ZM1120 724L1129 694L1138 724ZM1133 724L1143 683L1153 724ZM1145 724L1155 677L1165 724ZM1157 724L1166 700L1175 724ZM1164 724L1175 695L1186 724ZM1176 724L1185 692L1194 724ZM1185 724L1197 683L1209 724ZM1201 724L1212 702L1223 724ZM1218 724L1226 691L1234 724ZM1233 724L1241 681L1249 724ZM1244 724L1253 677L1262 724ZM1254 724L1265 697L1276 724ZM1270 724L1280 682L1290 724ZM1278 724L1289 677L1300 724ZM1293 724L1301 690L1309 724ZM1306 724L1315 697L1324 724ZM1316 724L1325 702L1334 724ZM1329 724L1338 688L1347 724ZM1339 724L1351 676L1363 724ZM1353 724L1363 681L1373 724ZM1361 724L1373 685L1385 724ZM1375 724L1383 702L1391 724ZM1390 724L1398 679L1406 724ZM1402 724L1411 679L1420 724ZM1414 724L1423 696L1432 724ZM1423 724L1432 694L1441 724ZM1434 724L1443 686L1452 724ZM1448 724L1458 684L1468 724Z"/>
+<path fill="url(#gnd)" d="M0 720C240 714 480 726 720 722S1200 716 1440 720V890H0Z"/>
+<path style="fill:var(--street)" d="M500 890L700 722H740L940 890Z"/>
+<g fill="none" style="stroke:var(--track)" stroke-width="3" opacity=".6"><path d="M590 890L712 722"/><path d="M850 890L728 722"/></g>
+<use href="#house" x="590" y="675.3" width="52" height="47.7" style="color:var(--hc1)"/>
+<use href="#house" x="798" y="675.3" width="52" height="47.7" style="color:var(--hc5)"/>
+<use href="#house" x="504" y="650.2" width="86" height="78.8" style="color:var(--hc4)"/>
+<use href="#house" x="850" y="650.2" width="86" height="78.8" style="color:var(--hc3)"/>
+<use href="#house" x="378" y="621.0" width="132" height="121.0" style="color:var(--hc3)"/>
+<use href="#house" x="930" y="621.0" width="132" height="121.0" style="color:var(--hc4)"/>
+<use href="#house" x="196" y="593.8" width="190" height="174.2" style="color:var(--hc2)"/>
+<use href="#house" x="1054" y="593.8" width="190" height="174.2" style="color:var(--hc2)"/>
+<use href="#house" x="-70" y="555.3" width="280" height="256.7" style="color:var(--hc1)"/>
+<use href="#house" x="1230" y="555.3" width="280" height="256.7" style="color:var(--hc5)"/>
+<path style="fill:var(--pine)" d="M133.0 812L150 702.0L167.0 812ZM136.4 773.5L150 685.5L163.6 773.5Z"/>
+<path style="fill:var(--hs)" opacity=".9" d="M143.9 707.5L150 685.5L156.1 707.5Z"/>
+<path style="fill:var(--pine)" d="M382.6 742L392 681.5L401.4 742ZM384.5 720.8L392 672.4L399.5 720.8Z"/>
+<path style="fill:var(--hs)" opacity=".9" d="M388.6 684.5L392 672.4L395.4 684.5Z"/>
+<path style="fill:var(--pine)" d="M1273.0 812L1290 702.0L1307.0 812ZM1276.4 773.5L1290 685.5L1303.6 773.5Z"/>
+<path style="fill:var(--hs)" opacity=".9" d="M1283.9 707.5L1290 685.5L1296.1 707.5Z"/>
+<path style="fill:var(--pine)" d="M1048.1 768L1060 691.0L1071.9 768ZM1050.5 741.0L1060 679.5L1069.5 741.0Z"/>
+<path style="fill:var(--hs)" opacity=".9" d="M1055.7 694.9L1060 679.5L1064.3 694.9Z"/>
+<path style="fill:var(--pine)" d="M459.8 760L470 694.0L480.2 760ZM461.8 736.9L470 684.1L478.2 736.9Z"/>
+<path style="fill:var(--hs)" opacity=".9" d="M466.3 697.3L470 684.1L473.7 697.3Z"/>
+<path style="fill:var(--pine)" d="M979.8 760L990 694.0L1000.2 760ZM981.8 736.9L990 684.1L998.2 736.9Z"/>
+<path style="fill:var(--hs)" opacity=".9" d="M986.3 697.3L990 684.1L993.7 697.3Z"/>
+<use href="#lamp" x="442.5" y="650" width="25.0" height="150"/>
+<use href="#lamp" x="972.5" y="650" width="25.0" height="150"/>
+<use href="#lamp" x="621.7" y="683" width="8.7" height="52"/>
+<use href="#lamp" x="809.7" y="683" width="8.7" height="52"/>
+<g transform="translate(240 812) scale(1)"><rect x="-5" y="-22" width="10" height="20" rx="5" style="fill:var(--p1)"/><circle cy="-26" r="4.5" fill="#f1cfaa"/></g>
+<g transform="translate(300 808) scale(0.95)"><rect x="-5" y="-22" width="10" height="20" rx="5" style="fill:var(--p2)"/><circle cy="-26" r="4.5" fill="#f1cfaa"/></g>
+<g transform="translate(560 770) scale(0.7)"><rect x="-5" y="-22" width="10" height="20" rx="5" style="fill:var(--p3)"/><circle cy="-26" r="4.5" fill="#f1cfaa"/></g>
+<g transform="translate(612 752) scale(0.55)"><rect x="-5" y="-22" width="10" height="20" rx="5" style="fill:var(--p4)"/><circle cy="-26" r="4.5" fill="#f1cfaa"/></g>
+<g transform="translate(860 758) scale(0.6)"><rect x="-5" y="-22" width="10" height="20" rx="5" style="fill:var(--p1)"/><circle cy="-26" r="4.5" fill="#f1cfaa"/></g>
+<g transform="translate(905 776) scale(0.7)"><rect x="-5" y="-22" width="10" height="20" rx="5" style="fill:var(--p2)"/><circle cy="-26" r="4.5" fill="#f1cfaa"/></g>
+<g transform="translate(1170 810) scale(1)"><rect x="-5" y="-22" width="10" height="20" rx="5" style="fill:var(--p3)"/><circle cy="-26" r="4.5" fill="#f1cfaa"/></g>
+<g transform="translate(1230 812) scale(1)"><rect x="-5" y="-22" width="10" height="20" rx="5" style="fill:var(--p4)"/><circle cy="-26" r="4.5" fill="#f1cfaa"/></g>
+<g transform="translate(1350 814) scale(1)"><rect x="-5" y="-22" width="10" height="20" rx="5" style="fill:var(--p1)"/><circle cy="-26" r="4.5" fill="#f1cfaa"/></g>
+<use href="#vcar" x="202.0" y="771.2" width="176" height="79.2" style="color:var(--c1)"/>
+<g transform="translate(1010 0) scale(-1 1)"><use href="#vcar" x="417.0" y="771.2" width="176" height="79.2" style="color:var(--c2)"/></g>
+<use href="#vcar" x="632.0" y="771.2" width="176" height="79.2" style="color:var(--c3)"/>
+<g transform="translate(1870 0) scale(-1 1)"><use href="#vcar" x="847.0" y="771.2" width="176" height="79.2" style="color:var(--c4)"/></g>
+<use href="#vcar" x="1062.0" y="771.2" width="176" height="79.2" style="color:var(--c5)"/>
+<path style="fill:var(--g2)" d="M0 852C180 846 360 856 540 850S900 846 1080 852 1340 850 1440 848V890H0Z"/>
+</svg>
+</header>
+
+<section class="sum" aria-label="Souhrn"><ul class="sumc" id="stats">
+ <li><b>–</b><span>nás jede</span></li><li><b>–</b><span>aut</span></li><li><b>–</b><span>stopuje tam / zpět</span></li><li><b>–</b><span>volných sedadel tam / zpět</span></li>
+</ul><p class="st" id="st" role="status">Načítám…</p></section>
+
+<section class="band" id="meB"><div class="wrap" id="me"></div></section>
+
+<section class="band" id="jizdy"><div class="wrap">
+ <div class="sh">
+  <div><h2>Auta</h2><p class="kick">Klepni na volné sedadlo a je tvoje.</p></div>
+  <div class="seg" role="group" aria-label="Směr jízdy"><button id="tTam" aria-pressed="true">Tam<small id="cTam"></small></button><button id="tZpet" aria-pressed="false">Zpět<small id="cZpet"></small></button></div>
+ </div>
+ <div id="rides"><p class="none">Načítám jízdy…</p></div>
+</div></section>
+
+<section class="band" id="kdo"><div class="wrap">
+ <div class="sh"><div><h2>Kdo kdy</h2><p class="kick">Vlevo cesta tam, vpravo zpět. Auto řídí, ✓ vyřešeno, ? stopuje.</p></div></div>
+ <div class="scroll"><div class="tl" id="tl"></div></div>
+</div></section>
+
+<footer class="end"><p>Ať je sněhu dost<br>a fronty na <em>lanovku</em> krátké.</p></footer>
+<div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button id="tund" hidden>Vrátit</button></div>
+
+<!-- průvodce: zapsat se -->
+<dialog id="dW" aria-labelledby="wT"><form id="fW">
+ <div class="wtop"><div class="prog"><i id="wProg"></i></div><button type="button" class="xbtn" data-close aria-label="Zavřít">×</button></div>
+ <div><h2 id="wT">Kdo jede?</h2><p class="mut" id="wSub"></p></div>
+
+ <section class="wstep" data-s="0">
+  <label class="f">Dospělý 1<input id="wN1" maxlength="30" autocomplete="off" placeholder="Tvoje jméno"></label>
+  <label class="f"><span>Dospělý 2 <span class="o">– nepovinné</span></span><input id="wN2" maxlength="30" autocomplete="off" placeholder="Partner, kamarád…"></label>
+  <div class="f"><span id="wKidsL">Děti</span><div class="step"><button type="button" class="sb" data-step="wKids" data-d="-1" aria-label="Ubrat dítě">−</button><input id="wKids" type="number" min="0" max="6" value="0" inputmode="numeric" aria-labelledby="wKidsL"><button type="button" class="sb" data-step="wKids" data-d="1" aria-label="Přidat dítě">+</button></div></div>
+  <label class="chk" id="wMeRow"><input type="checkbox" id="wMe" checked>Tohle jsem já</label>
+  <button type="button" class="link red" id="wDel" hidden>Smazat ze seznamu</button>
+ </section>
+
+ <section class="wstep" data-s="1" hidden>
+  <div class="f"><span id="wArrL">Přijedeme</span><div class="days" id="wArr" role="radiogroup" aria-labelledby="wArrL"></div></div>
+  <div class="f"><span id="wLvL">Odjedeme</span><div class="days" id="wLv" role="radiogroup" aria-labelledby="wLvL"></div></div>
+  <p class="mut" id="wNights"></p>
+ </section>
+
+ <section class="wstep" data-s="2" hidden>
+  <div class="choices" role="radiogroup" aria-label="Jak pojedete tam">
+   <label class="choice"><input type="radio" name="wtc" id="wtcD" value="drive"><svg aria-hidden="true"><use href="#car"/></svg><b>Řídím</b><span>beru další</span></label>
+   <label class="choice"><input type="radio" name="wtc" id="wtcR" value="ride"><svg aria-hidden="true"><use href="#seat"/></svg><b>Stopuju</b><span>přisednu si</span></label>
+   <label class="choice"><input type="radio" name="wtc" id="wtcO" value="own"><svg aria-hidden="true"><use href="#train"/></svg><b>Mám vyřešeno</b><span>vlak, plné auto</span></label>
+  </div>
+  <div class="panel" id="wtpD" hidden>
+   <div class="two"><label class="f">Čas odjezdu<input type="time" id="wtTime"></label><label class="f">Odkud vyjíždíte<input id="wtFrom" maxlength="60" autocomplete="off" placeholder="Brno, Hlavní nádraží"></label></div>
+   <div class="f"><span id="wtSeatsL">Volná místa</span><div class="step"><button type="button" class="sb" data-step="wtSeats" data-d="-1" aria-label="Ubrat místo">−</button><input id="wtSeats" type="number" min="1" max="8" value="3" inputmode="numeric" aria-labelledby="wtSeatsL"><button type="button" class="sb" data-step="wtSeats" data-d="1" aria-label="Přidat místo">+</button></div></div>
+   <div class="prev" id="wtPrev"></div>
+   <label class="f">Poznámka <input id="wtNote" maxlength="140" autocomplete="off" placeholder="Střešní box, autosedačka, sraz u benzínky…"></label>
+  </div>
+  <div class="panel" id="wtpR" hidden><div class="f"><span>Vyber auto</span><div class="rlist" id="wtList"></div></div></div>
+  <p class="warn" id="wtWarn"></p>
+ </section>
+
+ <section class="wstep" data-s="3" hidden>
+  <div class="choices" role="radiogroup" aria-label="Jak pojedete zpět">
+   <label class="choice"><input type="radio" name="wzc" id="wzcD" value="drive"><svg aria-hidden="true"><use href="#car"/></svg><b>Řídím</b><span>beru další</span></label>
+   <label class="choice"><input type="radio" name="wzc" id="wzcR" value="ride"><svg aria-hidden="true"><use href="#seat"/></svg><b>Stopuju</b><span>přisednu si</span></label>
+   <label class="choice"><input type="radio" name="wzc" id="wzcO" value="own"><svg aria-hidden="true"><use href="#train"/></svg><b>Mám vyřešeno</b><span>vlak, plné auto</span></label>
+  </div>
+  <div class="panel" id="wzpD" hidden>
+   <button type="button" class="link" id="wzSame">Převzít místo a počet sedadel z cesty tam</button>
+   <div class="two"><label class="f">Čas odjezdu z hor<input type="time" id="wzTime"></label><label class="f">Kam jedete zpátky<input id="wzFrom" maxlength="60" autocomplete="off" placeholder="Brno, Hlavní nádraží"></label></div>
+   <div class="f"><span id="wzSeatsL">Volná místa</span><div class="step"><button type="button" class="sb" data-step="wzSeats" data-d="-1" aria-label="Ubrat místo">−</button><input id="wzSeats" type="number" min="1" max="8" value="3" inputmode="numeric" aria-labelledby="wzSeatsL"><button type="button" class="sb" data-step="wzSeats" data-d="1" aria-label="Přidat místo">+</button></div></div>
+   <div class="prev" id="wzPrev"></div>
+   <label class="f">Poznámka <input id="wzNote" maxlength="140" autocomplete="off" placeholder="Střešní box, autosedačka…"></label>
+  </div>
+  <div class="panel" id="wzpR" hidden><div class="f"><span>Vyber auto</span><div class="rlist" id="wzList"></div></div></div>
+  <p class="warn" id="wzWarn"></p>
+ </section>
+
+ <div class="foot"><button type="button" class="btn ghost" id="wBack">Zpět</button><button type="submit" class="btn dark" id="wNext">Další</button></div>
+</form></dialog>
+
+<!-- úprava jízdy -->
+<dialog id="dR" aria-labelledby="rT"><form id="fR">
+ <div class="wtop"><h2 id="rT" style="flex:1">Upravit jízdu</h2><button type="button" class="xbtn" data-close aria-label="Zavřít">×</button></div>
+ <p class="mut" id="rWho"></p>
+ <div class="f"><span id="rDayL">Den</span><div class="days" id="rDays" role="radiogroup" aria-labelledby="rDayL"></div></div>
+ <div class="two"><label class="f">Čas odjezdu<input type="time" id="rTime"></label><label class="f"><span id="rFromL">Odkud</span><input id="rFrom" maxlength="60" autocomplete="off" placeholder="Brno, Hlavní nádraží"></label></div>
+ <div class="f"><span id="rSeatsL">Volná místa</span><div class="step"><button type="button" class="sb" data-step="rSeats" data-d="-1" aria-label="Ubrat místo">−</button><input id="rSeats" type="number" min="1" max="8" value="3" inputmode="numeric" aria-labelledby="rSeatsL"><button type="button" class="sb" data-step="rSeats" data-d="1" aria-label="Přidat místo">+</button></div></div>
+ <div class="prev" id="rPrev"></div>
+ <label class="f">Poznámka<input id="rNote" maxlength="140" autocomplete="off" placeholder="Střešní box, autosedačka, sraz u benzínky…"></label>
+ <div class="foot"><button type="button" class="btn ghost del" id="rDel">Smazat jízdu</button><button type="submit" class="btn dark" id="rGo">Uložit</button></div>
+</form></dialog>
+
+<!-- přisednout -->
+<dialog id="dJ" aria-labelledby="jT"><form id="fJ">
+ <div class="wtop"><h2 id="jT" style="flex:1">Přisednout</h2><button type="button" class="xbtn" data-close aria-label="Zavřít">×</button></div>
+ <p class="mut" id="jInfo"></p>
+ <div class="prev" id="jPrev"></div>
+ <fieldset style="border:0;padding:0;margin:0"><legend class="f" style="margin-bottom:4px">Kdo pojede</legend><div id="jList"></div></fieldset>
+ <button type="button" class="link sm" id="jNew">+ někdo, kdo tu ještě není</button>
+ <p class="warn" id="jNeed"></p>
+ <div class="foot"><button type="submit" class="btn dark" id="jGo">Potvrdit místo</button></div>
+</form></dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+{
+const DAYS=['2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03'];
+const WD=['Ne','Po','Út','St','Čt','Pá','So'];
+const CFG={apiKey:"AIzaSyBIObGZZSR0ejJQrhaHTSGq2xe9nUompLY",authDomain:"hory-spolujizda.firebaseapp.com",projectId:"hory-spolujizda",storageBucket:"hory-spolujizda.firebasestorage.app",messagingSenderId:"1033460713411",appId:"1:1033460713411:web:3a637036979b8c785d5f76"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,Math.round(+v)||a));
+const pl=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);
+const dd=iso=>{const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d)};
+const dl=iso=>{const t=dd(iso);return WD[t.getDay()]+' '+t.getDate()+'. '+(t.getMonth()+1)+'.'};
+const WDL=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
+const dlong=iso=>{const t=dd(iso);return '<em>'+WDL[t.getDay()]+'</em> '+t.getDate()+'. '+(t.getMonth()+1)+'.'};
+const ds=iso=>{const t=dd(iso);return WD[t.getDay()]+' '+t.getDate()+'.'};
+const di=iso=>Math.max(0,DAYS.indexOf(iso));
+const tm=t=>(t||'').replace(/^0(\d)/,'$1');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const localIso=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const ini=n=>{const w=String(n).trim().split(/\s+/);const a=w[0]||'?';return (a[0]+(w[1]?w[1][0]:(a[1]||''))).toUpperCase()};
+const kidsTxt=k=>k+' '+pl(k,'dítě','děti','dětí');
+const rv=n=>document.querySelector('input[name="'+n+'"]:checked')?.value??'';
+const setR=(n,v)=>{const l=[...document.querySelectorAll('input[name="'+n+'"]')];l.forEach(x=>{x.checked=x.value===v})};
+
+const nP=d=>{let arr=DAYS.includes(d.arr)?d.arr:DAYS[0],lv=DAYS.includes(d.lv)?d.lv:DAYS[6];if(lv<arr)[arr,lv]=[lv,arr];return {name:String(d.name||'?').slice(0,30),name2:String(d.name2||'').slice(0,30),kids:clamp(d.kids,0,6),arr,lv,ownT:d.ownT===true,ownZ:d.ownZ===true}};
+const nR=d=>({driver:String(d.driver||''),dir:d.dir==='zpet'?'zpet':'tam',date:DAYS.includes(d.date)?d.date:DAYS[0],time:/^\d{1,2}:\d{2}$/.test(d.time||'')?d.time:'',from:String(d.from||'').slice(0,60),seats:clamp(d.seats,1,8),note:String(d.note||'').slice(0,140),created:+d.created||0});
+const nS=d=>({ride:String(d.ride||''),person:String(d.person||''),n:clamp(d.n,1,9)});
+
+const P=new Map(),R=new Map(),S=new Map();
+const got=new Set(),fresh=new Set();
+const tab='t'+Math.random().toString(36).slice(2);
+let db,canWrite=true,dir='tam',me=null,ed={},wz={s:0},undoFn=null,qd=0;
+try{me=localStorage.getItem('hory-me');dir=localStorage.getItem('hory-dir')==='zpet'?'zpet':'tam'}catch(e){}
+const keep=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const lastFrom=()=>{try{return localStorage.getItem('hory-from')||''}catch(e){return ''}};
+
+const adultsOf=p=>p?[p.name,p.name2].filter(Boolean):['?'];
+const sizeOf=p=>p?adultsOf(p).length+p.kids:1;
+const disp=p=>p?(p.name2?p.name+' a '+p.name2:p.name):'Někdo';
+const pname=id=>disp(P.get(id));
+const isMe=()=>!!(me&&P.has(me));
+const sn=s=>P.has(s.person)?sizeOf(P.get(s.person)):s.n;
+const seatsOf=rid=>[...S.entries()].filter(([,s])=>s.ride===rid);
+const taken=rid=>seatsOf(rid).reduce((a,[,s])=>a+sn(s),0);
+const free=rid=>{const r=R.get(rid);return r?Math.max(0,r.seats-taken(rid)):0};
+const byName=(a,b)=>pname(a).localeCompare(pname(b),'cs');
+const cc=id=>'var(--c'+(1+[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%5)+')';
+const driveOf=(pid,d)=>pid?[...R.entries()].find(([,r])=>r.driver===pid&&r.dir===d):undefined;
+const seatOf=(pid,d)=>pid?[...S.entries()].find(([,s])=>s.person===pid&&R.get(s.ride)?.dir===d):undefined;
+function stat(pid,d){
+ const dr=driveOf(pid,d);if(dr)return {k:'drive',id:dr[0]};
+ const se=seatOf(pid,d);if(se)return {k:'seat',id:se[1].ride};
+ const p=P.get(pid);if(p&&(d==='tam'?p.ownT:p.ownZ))return {k:'own'};
+ return {k:'none'};
+}
+const route=r=>r.dir==='tam'?(r.from||'Odkud?')+' → hory':'hory → '+(r.from||'domů');
+const mini=c=>'<svg class="mc" viewBox="0 0 120 54" aria-hidden="true" style="color:'+c+'"><use href="#vcar"/></svg>';
+
+function status(m){$('st').textContent=m||''}
+let tt;function toast(m,undo){$('tmsg').textContent=m;undoFn=undo||null;$('tund').hidden=!undo;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true},undo?7000:3600)}
+
+async function w(fn){
+ try{try{await fn()}catch(e){if(e?.code==='unavailable'){await sleep(400+Math.random()*700);await fn()}else throw e}return true}
+ catch(e){
+  const c=e?.code;
+  if(c==='permission-denied')toast('Databáze zápis odmítla.');
+  else if(c==='resource-exhausted')toast('Databáze je na dnešek přetížená, zkus to zítra.');
+  else toast('Nepodařilo se uložit, zkus to znovu.');
+  return false;
+ }
+}
+
+/* ---------- auto shora ---------- */
+function carSVG(seats,color,rid){
+ const N=Math.max(2,seats.length),cols=1+Math.ceil((N-2)/3);
+ const H=128,L=110+46*cols,xw=54+46*cols,x0=46*cols-8;
+ const xs=i=>38+(cols-1-i)*46;
+ let s='<svg class="car2" width="'+Math.round(L*1.35)+'" height="'+Math.round((H+8)*1.35)+'" viewBox="0 -4 '+L+' '+(H+8)+'" role="img" aria-label="'+esc(seats.filter(x=>x.c.indexOf('free')<0).length+' obsazeno, '+seats.filter(x=>x.c.indexOf('free')>=0).length+' volno')+'">';
+ s+='<g fill="#151a24"><rect x="44" y="-4" width="30" height="12" rx="4"/><rect x="44" y="'+(H-8)+'" width="30" height="12" rx="4"/><rect x="'+(L-78)+'" y="-4" width="30" height="12" rx="4"/><rect x="'+(L-78)+'" y="'+(H-8)+'" width="30" height="12" rx="4"/></g>';
+ s+='<path style="fill:'+color+'" d="M26 4H'+(L-56)+'C'+(L-16)+' 4 '+L+' 28 '+L+' 64S'+(L-16)+' 124 '+(L-56)+' 124H26C12 124 4 114 4 100V28C4 14 12 4 26 4Z"/>';
+ s+='<rect x="4" y="20" width="5" height="16" rx="2" fill="#ff6a5a"/><rect x="4" y="'+(H-36)+'" width="5" height="16" rx="2" fill="#ff6a5a"/>';
+ s+='<rect x="'+(L-9)+'" y="20" width="6" height="16" rx="3" fill="#fff4c2"/><rect x="'+(L-9)+'" y="'+(H-36)+'" width="6" height="16" rx="3" fill="#fff4c2"/>';
+ s+='<ellipse cx="'+(xw+4)+'" cy="2" rx="8" ry="4" style="fill:'+color+'"/><ellipse cx="'+(xw+4)+'" cy="'+(H-2)+'" rx="8" ry="4" style="fill:'+color+'"/>';
+ s+='<rect x="20" y="14" width="'+(xw-18)+'" height="100" rx="16" style="fill:var(--cabin)"/>';
+ s+='<path d="M'+(xw-2)+' 16C'+(xw+16)+' 34 '+(xw+16)+' 94 '+(xw-2)+' 112H'+(xw+8)+'C'+(xw+28)+' 94 '+(xw+28)+' 34 '+(xw+8)+' 16Z" fill="#cfe2ff" opacity=".9"/>';
+ s+='<path d="M18 20C10 40 10 88 18 108" fill="none" stroke="#cfe2ff" stroke-width="5" stroke-linecap="round" opacity=".8"/>';
+ s+='<path d="M'+(xw+34)+' 30C'+(L-26)+' 40 '+(L-26)+' 88 '+(xw+34)+' 98" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="2"/>';
+ s+='<circle cx="'+(x0+48)+'" cy="39" r="9" fill="none" stroke="#0d1424" stroke-width="3" opacity=".75"/>';
+ seats.forEach((st,k)=>{
+  let x,y;if(k<2){x=xs(0);y=[24,74][k]}else{const i=1+Math.floor((k-2)/3),j=(k-2)%3;x=xs(i);y=[8,49,90][j]}
+  const fr=st.c.indexOf('free')>=0&&rid&&canWrite;
+  s+='<g class="st2 '+st.c+'" transform="translate('+x+' '+y+')"'+(fr?' data-a="join" data-id="'+esc(rid)+'"':'')+'><title>'+esc(st.l)+'</title><rect width="36" height="30" rx="8"/><rect class="bk" x="0" y="3" width="9" height="24" rx="4"/><text x="22.5" y="19" text-anchor="middle">'+esc(st.t)+'</text></g>';
+ });
+ return s+'</svg>';
+}
+function partySeats(p,cls,first){
+ const out=[];adultsOf(p).forEach((n,i)=>out.push({t:ini(n),c:i===0&&first?'drv':cls,l:(i===0&&first?'řidič ':'')+n}));
+ for(let k=0;k<(p?.kids||0);k++)out.push({t:'dítě',c:cls+' kid',l:'dítě'});
+ return out;
+}
+function rideSeats(rid){
+ const r=R.get(rid),seats=partySeats(P.get(r.driver),'fam',true);
+ let used=0;
+ seatsOf(rid).forEach(([,s])=>{const p=P.get(s.person);partySeats(p,'on',false).forEach(x=>{if(used>=r.seats)x.c+=' over';seats.push(x);used++})});
+ for(let i=used;i<r.seats;i++)seats.push({t:'+',c:'free',l:'volné místo'});
+ return seats;
+}
+
+/* ---------- kreslení ---------- */
+function drawCd(){
+ const n=Math.round((dd(DAYS[0])-dd(localIso()))/864e5);
+ $('cd').textContent=(n>1?'Odjezd za '+n+' '+pl(n,'den','dny','dní'):n===1?'Odjezd zítra':n===0?'Dnes se jede!':n>=-6?'Den '+(1-n)+' ze 7':'Výlet je za námi')+' · 28. 12. – 3. 1.';
+}
+function drawStats(){
+ const ps=[...P.values()],ad=ps.reduce((a,p)=>a+adultsOf(p).length,0),kids=ps.reduce((a,p)=>a+p.kids,0),tot=ad+kids;
+ const drv=new Set([...R.values()].map(r=>r.driver)).size;
+ const no=d=>[...P.keys()].filter(id=>stat(id,d).k==='none').reduce((a,id)=>a+sizeOf(P.get(id)),0);
+ const fr=d=>[...R.entries()].filter(([,r])=>r.dir===d).reduce((a,[id])=>a+free(id),0);
+ const nt=no('tam'),nz=no('zpet');
+ const st=[[tot,kids?'nás jede, z toho '+kidsTxt(kids):'nás jede'],[drv,pl(drv,'auto','auta','aut')],[nt+' / '+nz,'stopuje tam / zpět',nt+nz>0],[fr('tam')+' / '+fr('zpet'),'volných sedadel tam / zpět']];
+ $('stats').innerHTML=st.map(([b,s,h])=>'<li'+(h?' class="hot"':'')+'><b>'+esc(b)+'</b><span>'+esc(s)+'</span></li>').join('');
+}
+function chip(d){
+ const s=stat(me,d),w=d==='tam'?'Tam':'Zpět';
+ if(s.k==='drive')return '<span class="chip"><svg><use href="#car"/></svg>'+w+': řídíte, volno '+free(s.id)+'</span>';
+ if(s.k==='seat'){const r=R.get(s.id);return '<span class="chip"><svg><use href="#ok"/></svg>'+w+': s '+esc(pname(r.driver))+', '+esc(ds(r.date))+' '+esc(tm(r.time))+'</span>'}
+ if(s.k==='own')return '<span class="chip"><svg><use href="#ok"/></svg>'+w+': vyřešeno</span>';
+ return '<span class="chip no">'+w+': stopujete</span>';
+}
+function drawMe(){
+ const el=$('me');
+ if(isMe()){
+  const p=P.get(me);
+  el.innerHTML='<div class="me"><div><p class="hi">Čau, '+esc(disp(p))+'.</p><p class="when">Na horách '+esc(dl(p.arr))+' – '+esc(dl(p.lv))+(p.kids?' · s '+esc(kidsTxt(p.kids)):'')+' · <button class="link sm" data-a="notme">nejste to vy?</button></p><div class="chips">'+chip('tam')+chip('zpet')+'</div></div>'+(canWrite?'<button class="btn dark" data-a="wiz" data-id="'+esc(me)+'">Upravit</button>':'')+'</div>';
+  return;
+ }
+ const ids=[...P.keys()].sort(byName);
+ el.innerHTML='<div class="me"><div><p class="hi">Kdo jsi?</p><p>'+(ids.length?'Klepni na sebe, nebo se zapiš.':'Zatím nikdo. Buď první!')+'</p>'+(ids.length?'<div class="chips">'+ids.map(id=>'<button class="chip" data-a="iam" data-id="'+esc(id)+'">'+esc(pname(id))+'</button>').join('')+'</div>':'')+'</div>'+(canWrite?'<button class="btn" data-a="wizme">'+(ids.length?'Nejsem tu, jedu taky':'Jedu taky')+'</button>':'')+'</div>';
+}
+function card([id,r]){
+ const pax=seatsOf(id).sort((a,b)=>byName(a[1].person,b[1].person));
+ const fr=free(id),dp=P.get(r.driver);
+ const crew=dp?adultsOf(dp).slice(1).concat(dp.kids?[kidsTxt(dp.kids)]:[]):[];
+ return '<article class="ride"><div class="rh">'+mini(cc(r.driver))+'<div><div class="rt">'+esc(tm(r.time)||'čas?')+'</div></div><div><div class="rr">'+esc(route(r))+'</div><div class="rd">Řídí <b>'+esc(dp?dp.name:'?')+'</b>'+(crew.length?' + '+esc(crew.join(', ')):'')+(r.driver===me?' (vy)':'')+'</div></div></div>'
+  +(r.note?'<div class="rn">'+esc(r.note)+'</div>':'')
+  +'<div class="cv">'+carSVG(rideSeats(id),cc(r.driver),id)+'<p>'+(fr?'<b>'+fr+' '+pl(fr,'volné','volná','volných')+'</b> z '+r.seats+(canWrite?' · klepni na sedadlo':''):'<b>Plno.</b> Zkus jiné auto')+'</p></div>'
+  +(pax.length?'<ul class="pax">'+pax.map(([sid,s])=>{const p=P.get(s.person);return '<li'+(s.person===me?' class="mine"':'')+'>'+esc(disp(p))+(p?.kids?' <small>+ '+esc(kidsTxt(p.kids))+'</small>':'')+'</li>'}).join('')+'</ul>':'')
+  +(canWrite?act(id,r,fr):'')
+  +'</article>';
+}
+function act(id,r,fr){
+ const ms=isMe()?seatOf(me,r.dir):null,b=(c,a,x,t)=>'<div class="ra"><button class="btn '+c+'" data-a="'+a+'" data-id="'+esc(x)+'">'+t+'</button></div>';
+ if(r.driver===me)return b('ghost','editride',id,'Upravit auto');
+ if(ms&&ms[1].ride===id)return b('ghost','leave',ms[0],'Vystoupit');
+ return fr?b('','join',id,ms?'Přesednout sem':'Přisednout'):'';
+}
+function drawRides(){
+ const cnt=d=>[...R.values()].filter(r=>r.dir===d).length;
+ $('cTam').textContent=cnt('tam');$('cZpet').textContent=cnt('zpet');
+ const rs=[...R.entries()].filter(([,r])=>r.dir===dir);
+ const key=dir==='tam'?'arr':'lv';
+ const nd=[...P.keys()].filter(id=>stat(id,dir).k==='none');
+ if(!rs.length){
+  $('rides').innerHTML='<div class="empty">'+mini('var(--c4)')+'<h3>Zatím žádné auto '+(dir==='tam'?'nahoru':'dolů')+'</h3><p>Řídíš? Nabídni místa a ostatní ti naskáčou.'+(nd.length?' Stopuje: '+esc(nd.sort(byName).map(pname).join(', '))+'.':'')+'</p>'+(canWrite?'<button class="btn" data-a="'+(isMe()?'wiz':'wizme')+'" data-id="'+esc(me||'')+'">'+(isMe()?'Nabídnout auto':'Jedu taky')+'</button>':'')+'</div>';
+  return;
+ }
+ const dates=DAYS.filter(d=>rs.some(([,r])=>r.date===d)||nd.some(id=>P.get(id)[key]===d));
+ $('rides').innerHTML=dates.map(d=>{
+  const list=rs.filter(([,r])=>r.date===d).sort((a,b)=>(a[1].time||'99').localeCompare(b[1].time||'99'));
+  const need=nd.filter(id=>P.get(id)[key]===d).sort(byName);
+  return '<div class="day"><div class="dh"><h3>'+dlong(d)+(d==='2026-12-31'?'<small>Silvestr</small>':'')+'</h3>'+(need.length?'<span class="need">Stopuje: '+need.map(id=>esc(pname(id))+(P.get(id).kids?' +'+P.get(id).kids:'')).join(', ')+'</span>':'')+'</div>'
+   +(list.length?'<div class="rides">'+list.map(card).join('')+'</div>':'<p class="none">Tenhle den zatím nikdo nejede.</p>')+'</div>';
+ }).join('');
+}
+function drawTL(){
+ const ids=[...P.keys()].sort(byName),today=localIso();
+ let h='<div class="tr hd"><span></span>'+DAYS.map(d=>{const t=dd(d);return '<span'+(d===today?' class="today"':'')+'>'+WD[t.getDay()]+'<b>'+t.getDate()+'.</b></span>'}).join('')+'</div>';
+ const bd=(id,d)=>{const s=stat(id,d);return s.k==='drive'?'<i class="bd" title="řídí"><svg><use href="#car"/></svg></i>':s.k==='none'?'<i class="bd no" title="hledá odvoz">?</i>':'<i class="bd" title="'+(s.k==='own'?'vlastní cestou':'má odvoz')+'"><svg><use href="#ok"/></svg></i>'};
+ h+=ids.map(id=>{const p=P.get(id),a=di(p.arr),l=Math.max(a,di(p.lv));
+  const nm=esc(disp(p))+(p.kids?'<small>+'+p.kids+'</small>':'')+(id===me?'<small>(vy)</small>':'');
+  return '<div class="tr">'+(canWrite?'<button class="nm" data-a="wiz" data-id="'+esc(id)+'">'+nm+'</button>':'<span class="nm">'+nm+'</span>')+'<span class="trk"></span><span class="bar" style="grid-column:'+(a+2)+'/'+(l+3)+'">'+bd(id,'tam')+bd(id,'zpet')+'</span></div>'}).join('');
+ if(ids.length)h+='<div class="tr cnt"><span class="nm">Na horách</span>'+DAYS.map(d=>{let c=0;P.forEach(p=>{if(p.arr<=d&&d<=p.lv)c+=sizeOf(p)});return '<b>'+c+'</b>'}).join('')+'</div>';
+ else h+='<p class="none" style="padding:8px 0 4px">Zatím se nikdo nezapsal.</p>';
+ $('tl').innerHTML=h;
+}
+function draw(){
+ drawCd();
+ $('tTam').setAttribute('aria-pressed',dir==='tam');$('tZpet').setAttribute('aria-pressed',dir==='zpet');
+ const ok=db&&got.size===3;
+ $('cta1t').textContent=isMe()?'Naše cesta':'Jedu taky';
+ if(!ok){if(db===null)$('rides').innerHTML='<p class="none">Jízdy se ukážou, až se stránka připojí ke sdíleným datům.</p>';return}
+ drawStats();drawMe();drawRides();drawTL();
+ if($('dJ').open)updJ();
+}
+function render(){if(qd)return;qd=requestAnimationFrame(()=>{qd=0;draw()})}
+
+/* ---------- přisednutí (s krátkým zámkem, aby se místa nepřeplnila) ---------- */
+async function claim(rid,ids){
+ const ref=db.doc('rides/'+rid);let res='busy';
+ for(let t=0;t<3&&res==='busy';t++){
+  try{res=await db.runTransaction(async tx=>{const d=await tx.get(ref);if(!d.exists)return 'gone';const l=d.data().lock,now=Date.now();if(l&&l.h!==tab&&l.u>now&&l.u-now<20000)return 'busy';tx.update(ref,{lock:{h:tab,u:now+8000}});return 'ok'})}catch(err){res=err?.code==='permission-denied'?'denied':'busy'}
+  if(res==='busy')await sleep(1300);
+ }
+ if(res==='gone')return 'Tohle auto už neexistuje.';
+ if(res==='denied')return 'Databáze zápis odmítla.';
+ if(res!=='ok')return 'Někdo si právě přisedá, zkus to za chvilku.';
+ const unlock=()=>ref.update({lock:firebase.firestore.FieldValue.delete()}).catch(()=>{});
+ let used=taken(rid);
+ try{const q=await db.collection('seats').where('ride','==',rid).get();used=q.docs.reduce((a,d)=>{const v=d.data();return v?a+sn(nS(v)):a},0)}catch(err){}
+ const r=R.get(rid),need=ids.reduce((a,id)=>a+sizeOf(P.get(id)),0);
+ if(!r||used+need>r.seats){unlock();return 'Auto '+pname(r?.driver)+' se mezitím zaplnilo.'}
+ for(const id of ids){if(!await w(()=>db.collection('seats').doc().set({ride:rid,person:id,n:sizeOf(P.get(id)),created:Date.now()}))){unlock();return 'Nepodařilo se přisednout.'}}
+ unlock();
+ return '';
+}
+
+/* ---------- průvodce ---------- */
+const chipsHTML=name=>DAYS.map((d,i)=>{const t=dd(d);return '<label class="dc"><input type="radio" name="'+name+'" id="'+name+'-'+i+'" value="'+d+'"><span>'+WD[t.getDay()]+'<b>'+t.getDate()+'.</b></span></label>'}).join('');
+$('wArr').innerHTML=chipsHTML('wArr');$('wLv').innerHTML=chipsHTML('wLv');$('rDays').innerHTML=chipsHTML('rDay');
+const STEPS=[['Kdo jede?','Klidně rovnou dva dospělí a děti.'],['Kdy?','Příjezd je cesta tam, odjezd cesta zpět.']];
+
+function openWizard(o){
+ if(!db||got.size<3){toast('Ještě se načítají data.');return}
+ o=o||{};
+ const pid=o.pid&&P.has(o.pid)?o.pid:null,p=pid?P.get(pid):null;
+ wz={pid,asMe:pid?pid===me:(o.asMe!==false),s:0,pre:{}};
+ $('wN1').value=p?.name||'';$('wN2').value=p?.name2||'';$('wKids').value=String(p?.kids||0);
+ $('wMeRow').hidden=!!pid;$('wMe').checked=wz.asMe;
+ $('wDel').hidden=!pid;$('wDel').textContent='Smazat ze seznamu';delete $('wDel').dataset.arm;
+ setR('wArr',p?.arr||DAYS[0]);setR('wLv',p?.lv||DAYS[6]);
+ for(const [d,x] of [['tam','wt'],['zpet','wz']]){
+  const ex=driveOf(pid,d),es=seatOf(pid,d);
+  let c='';
+  if(p)c=ex?'drive':es?'ride':(d==='tam'?p.ownT:p.ownZ)?'own':'ride';
+  if(o.dir===d&&o.rid)c='ride';
+  setR(x+'c',c);
+  const r=ex?.[1];
+  $(x+'Time').value=r?.time||'';$(x+'From').value=r?r.from:lastFrom();$(x+'Seats').value=String(r?.seats||3);$(x+'Note').value=r?.note||'';
+  wz.pre[x]=(o.dir===d&&o.rid)?o.rid:(es?.[1].ride||'');
+  $(x+'List').innerHTML='';
+ }
+ showStep(0);
+ $('dW').showModal();
+}
+function showStep(s){
+ wz.s=s;
+ document.querySelectorAll('#fW .wstep').forEach(e=>{e.hidden=+e.dataset.s!==s});
+ const arr=rv('wArr')||DAYS[0],lv=rv('wLv')||DAYS[6];
+ $('wT').textContent=s===2?'Cesta tam · '+dl(arr):s===3?'Cesta zpět · '+dl(lv):STEPS[s][0];
+ $('wSub').textContent=s<2?STEPS[s][1]:s===2?'Jak se dostanete nahoru?':'A jak dolů?';
+ $('wProg').style.width=((s+1)*25)+'%';
+ $('wBack').hidden=s===0;
+ $('wNext').textContent=s===3?(wz.pid?'Uložit':'Hotovo, jedu!'):'Další';
+ if(s===1)updDays();
+ if(s>=2)updDir(s===2?'wt':'wz');
+ validate();
+ $('dW').scrollTop=0;
+}
+function updDays(){
+ const arr=rv('wArr')||DAYS[0];
+ if((rv('wLv')||DAYS[6])<arr)setR('wLv',arr);
+ document.querySelectorAll('input[name="wLv"]').forEach(x=>{x.disabled=x.value<arr});
+ const n=Math.round((dd(rv('wLv'))-dd(arr))/864e5);
+ $('wNights').textContent=n?n+' '+pl(n,'noc','noci','nocí')+' na horách':'Jen na skok, ve stejný den.';
+}
+const wSize=()=>[$('wN1').value.trim(),$('wN2').value.trim()].filter(Boolean).length+clamp($('wKids').value,0,6)||1;
+function updDir(x){
+ const d=x==='wt'?'tam':'zpet',c=rv(x+'c');
+ $(x+'pD').hidden=c!=='drive';$(x+'pR').hidden=c!=='ride';
+ const ex=driveOf(wz.pid,d);
+ if(c==='drive'){
+  const names=[$('wN1').value.trim()||'Ty',$('wN2').value.trim()].filter(Boolean),kids=clamp($('wKids').value,0,6),off=clamp($(x+'Seats').value,1,8);
+  const seats=partySeats({name:names[0],name2:names[1]||'',kids},'fam',true);
+  let used=0;
+  if(ex)seatsOf(ex[0]).forEach(([,s])=>partySeats(P.get(s.person),'on',false).forEach(q=>{if(used>=off)q.c+=' over';seats.push(q);used++}));
+  for(let i=used;i<off;i++)seats.push({t:'+',c:'free',l:'volné místo'});
+  $(x+'Prev').innerHTML=carSVG(seats,wz.pid?cc(wz.pid):'var(--c4)')+'<p>'+esc(names.join(' a '))+(kids?' + '+esc(kidsTxt(kids)):'')+' · <b>'+off+' '+pl(off,'volné místo','volná místa','volných míst')+'</b> pro ostatní</p>';
+ }
+ if(c==='ride'){
+  const day=d==='tam'?rv('wArr'):rv('wLv'),size=wSize(),mine=seatOf(wz.pid,d);
+  const cur=$(x+'List').childElementCount?rv(x+'r'):(wz.pre[x]||'');
+  const rs=[...R.entries()].filter(([,r])=>r.dir===d&&r.driver!==wz.pid).sort((a,b)=>((a[1].date===day?0:1)-(b[1].date===day?0:1))||(a[1].date+a[1].time).localeCompare(b[1].date+b[1].time));
+  $(x+'List').innerHTML=rs.map(([id,r])=>{
+   const fr=free(id)+(mine&&mine[1].ride===id?sn(mine[1]):0),dis=fr<size;
+   return '<label class="rc"><input type="radio" name="'+x+'r" value="'+esc(id)+'"'+(dis?' disabled':'')+'>'+mini(cc(r.driver))+'<span class="m"><b>'+esc(ds(r.date))+' · '+esc(tm(r.time)||'čas?')+' · '+esc(pname(r.driver))+'</b><small>'+esc(route(r))+(r.date!==day?' · jiný den než váš':'')+'</small></span><span class="fr">'+(dis?'nevejdete se':'volno '+fr)+'</span></label>';
+  }).join('')+'<label class="rc"><input type="radio" name="'+x+'r" value=""><span class="m"><b>'+(rs.length?'Počkám na nabídku':'Zatím nikdo nejede, počkám')+'</b><small>Řidiči uvidí, že stopujete.</small></span></label>';
+  setR(x+'r',cur);
+  if(!rv(x+'r')&&cur!==null)setR(x+'r','');
+ }
+ const pc=ex?seatsOf(ex[0]).length:0;
+ $(x+'Warn').textContent=ex&&c&&c!=='drive'?'Vaše nabídnutá jízda '+(d==='tam'?'tam':'zpět')+' se zruší'+(pc?' a '+pc+' '+pl(pc,'spolujezdec přijde','spolujezdci přijdou','spolujezdců přijde')+' o místo':'')+'.':'';
+ validate();
+}
+function validate(){
+ const s=wz.s;let ok=true;
+ if(s===0)ok=!!$('wN1').value.trim();
+ if(s>=2)ok=!!rv(s===2?'wtc':'wzc');
+ $('wNext').disabled=!ok;
+}
+$('fW').addEventListener('input',e=>{
+ const n=e.target.name||'';
+ if(n==='wArr'||n==='wLv')updDays();
+ if(wz.s>=2&&!/r$/.test(n))updDir(wz.s===2?'wt':'wz');
+ validate();
+});
+$('fW').addEventListener('change',e=>{if(/^w[tz]c$/.test(e.target.name))updDir(e.target.name.slice(0,2))});
+$('wBack').addEventListener('click',()=>showStep(Math.max(0,wz.s-1)));
+$('fW').addEventListener('submit',e=>{e.preventDefault();if($('wNext').disabled)return;if(wz.s<3)showStep(wz.s+1);else saveWizard()});
+$('wzSame').addEventListener('click',()=>{$('wzFrom').value=$('wtFrom').value;$('wzSeats').value=$('wtSeats').value;$('wzNote').value=$('wtNote').value;updDir('wz')});
+
+async function saveWizard(){
+ const n1=$('wN1').value.trim().slice(0,30),n2=$('wN2').value.trim().slice(0,30),kids=clamp($('wKids').value,0,6);
+ let arr=rv('wArr')||DAYS[0],lv=rv('wLv')||DAYS[6];if(lv<arr)[arr,lv]=[lv,arr];
+ const cT=rv('wtc'),cZ=rv('wzc');
+ const pid=wz.pid||db.collection('people').doc().id,isNew=!wz.pid;
+ $('wNext').disabled=true;
+ const pdata={name:n1,name2:n2,kids,arr,lv,ownT:cT==='own',ownZ:cZ==='own',updated:Date.now()};
+ if(!await w(()=>db.doc('people/'+pid).set(pdata))){validate();return}
+ P.set(pid,nP(pdata));
+ if(isNew&&$('wMe').checked){me=pid;keep('hory-me',pid)}
+ const notes=[];
+ for(const [d,x,c] of [['tam','wt',cT],['zpet','wz',cZ]]){
+  const ex=driveOf(pid,d),es=seatOf(pid,d);
+  if(c==='drive'){
+   const from=$(x+'From').value.trim().slice(0,60);if(from)keep('hory-from',from);
+   const data={driver:pid,dir:d,date:d==='tam'?arr:lv,time:$(x+'Time').value,from,seats:clamp($(x+'Seats').value,1,8),note:$(x+'Note').value.trim().slice(0,140),created:ex?.[1].created||Date.now()};
+   const rid=ex?ex[0]:db.collection('rides').doc().id;
+   if(!await w(()=>db.doc('rides/'+rid).set(data)))break;
+   if(es&&!await w(()=>db.doc('seats/'+es[0]).delete()))break;
+  }else{
+   if(ex){let bad=false;for(const [sid] of seatsOf(ex[0]))if(!await w(()=>db.doc('seats/'+sid).delete())){bad=true;break}if(bad||!await w(()=>db.doc('rides/'+ex[0]).delete()))break}
+   const target=c==='ride'?rv(x+'r'):'';
+   if(es&&es[1].ride===target)continue;
+   if(target){const m=await claim(target,[pid]);if(m){notes.push(m);continue}}
+   if(es&&!await w(()=>db.doc('seats/'+es[0]).delete()))break;
+  }
+ }
+ $('dW').close();render();
+ toast(notes.length?notes.join(' '):isNew?'Jste na seznamu. Paráda!':'Uloženo.');
+}
+$('wDel').addEventListener('click',async()=>{
+ const b=$('wDel'),id=wz.pid;if(!id)return;
+ const mine=[...R.entries()].filter(([,r])=>r.driver===id);
+ if(!b.dataset.arm){b.dataset.arm='1';b.textContent=mine.length?'Opravdu? Smažou se i vaše nabídnutá auta.':'Opravdu smazat?';return}
+ for(const [rid] of mine){for(const [sid] of seatsOf(rid))if(!await w(()=>db.doc('seats/'+sid).delete()))return;if(!await w(()=>db.doc('rides/'+rid).delete()))return}
+ for(const [sid] of [...S.entries()].filter(([,s])=>s.person===id))if(!await w(()=>db.doc('seats/'+sid).delete()))return;
+ if(!await w(()=>db.doc('people/'+id).delete()))return;
+ if(me===id){me=null;keep('hory-me',null)}
+ $('dW').close();render();toast('Smazáno.');
+});
+
+/* ---------- úprava jízdy ---------- */
+function updR(){
+ const r=R.get(ed.r);if(!r)return;
+ const off=clamp($('rSeats').value,1,8),seats=partySeats(P.get(r.driver),'fam',true);let used=0;
+ seatsOf(ed.r).forEach(([,s])=>partySeats(P.get(s.person),'on',false).forEach(q=>{if(used>=off)q.c+=' over';seats.push(q);used++}));
+ for(let i=used;i<off;i++)seats.push({t:'+',c:'free',l:'volné místo'});
+ $('rPrev').innerHTML=carSVG(seats,cc(r.driver))+'<p><b>'+off+' '+pl(off,'volné místo','volná místa','volných míst')+'</b> pro ostatní'+(used>off?' · máte víc spolujezdců než míst':'')+'</p>';
+}
+function openRide(id){
+ const r=R.get(id);if(!r||!db)return;ed.r=id;
+ $('rT').textContent='Upravit jízdu '+(r.dir==='tam'?'tam':'zpět');
+ $('rWho').textContent='Řídí '+pname(r.driver);
+ $('rFromL').textContent=r.dir==='tam'?'Odkud':'Kam zpátky';
+ setR('rDay',r.date);$('rTime').value=r.time;$('rFrom').value=r.from;$('rSeats').value=String(r.seats);$('rNote').value=r.note;
+ $('rDel').textContent='Smazat jízdu';delete $('rDel').dataset.arm;
+ updR();$('dR').showModal();
+}
+$('fR').addEventListener('input',updR);
+$('fR').addEventListener('submit',async e=>{
+ e.preventDefault();const o=R.get(ed.r);if(!o)return;
+ $('rGo').disabled=true;
+ const ok=await w(()=>db.doc('rides/'+ed.r).set({driver:o.driver,dir:o.dir,date:rv('rDay')||o.date,time:$('rTime').value,from:$('rFrom').value.trim().slice(0,60),seats:clamp($('rSeats').value,1,8),note:$('rNote').value.trim().slice(0,140),created:o.created||Date.now()}));
+ $('rGo').disabled=false;
+ if(ok){$('dR').close();render();toast('Jízda upravená.')}
+});
+$('rDel').addEventListener('click',async()=>{
+ const b=$('rDel'),id=ed.r;if(!id)return;
+ if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Opravdu smazat?';return}
+ for(const [sid] of seatsOf(id))if(!await w(()=>db.doc('seats/'+sid).delete()))return;
+ if(!await w(()=>db.doc('rides/'+id).delete()))return;
+ $('dR').close();render();toast('Jízda smazaná.');
+});
+
+/* ---------- přisednout ---------- */
+function updJ(){
+ const rid=ed.j,r=R.get(rid);if(!r)return;
+ const ids=[...$('jList').querySelectorAll('input:checked')].map(i=>i.value);
+ const need=ids.reduce((a,id)=>a+sizeOf(P.get(id)),0),fr=free(rid);
+ const seats=rideSeats(rid);let k=0;
+ ids.forEach(id=>partySeats(P.get(id),'new',false).forEach(q=>{const i=seats.findIndex(x=>x.c==='free');if(i>=0){seats[i]=q;k++}}));
+ const mv=ids.some(id=>stat(id,r.dir).k==='seat');
+ $('jGo').textContent=mv?'Potvrdit přesazení':'Potvrdit místo';
+ $('jPrev').innerHTML=carSVG(seats,cc(r.driver))+'<p>'+(need?'Potřebujete <b>'+need+' '+pl(need,'místo','místa','míst')+'</b>, volno je '+fr:'Volno je <b>'+fr+' '+pl(fr,'místo','místa','míst')+'</b>')+'</p>';
+ $('jNeed').textContent=need>fr?'Tolik míst tu není. Odškrtni někoho, nebo vyber jiné auto.':'';
+ $('jGo').disabled=!need||need>fr;
+}
+function openJoin(rid){
+ const r=R.get(rid);if(!r||!db)return;
+ if(!isMe()){openWizard({asMe:true,dir:r.dir,rid});return}
+ ed.j=rid;
+ const ms=seatOf(me,r.dir);$('jT').textContent=ms&&ms[1].ride!==rid?'Přesednout do auta?':'Přisednout do auta?';
+ $('jInfo').textContent='Řídí '+pname(r.driver)+' · '+dl(r.date)+(r.time?' v '+tm(r.time):'')+' · '+route(r);
+ const ids=[...P.keys()].sort(byName);
+ $('jList').innerHTML=ids.map(id=>{
+  const p=P.get(id),s=stat(id,r.dir),dis=s.k==='drive'||(s.k==='seat'&&s.id===rid);
+  const why=s.k==='drive'?'řídí':s.k==='seat'?(s.id===rid?'už tu sedí':'teď jede s '+pname(R.get(s.id)?.driver)+', přesedne'):'';
+  return '<label class="chk"><input type="checkbox" id="j-'+esc(id)+'" value="'+esc(id)+'"'+(dis?' disabled':'')+(!dis&&id===me?' checked':'')+'><span>'+esc(disp(p))+(p.kids?' + '+esc(kidsTxt(p.kids)):'')+(why?'<small>'+esc(why)+'</small>':'')+'</span></label>';
+ }).join('');
+ updJ();$('dJ').showModal();
+}
+$('jList').addEventListener('change',updJ);
+$('jNew').addEventListener('click',()=>{const r=R.get(ed.j);$('dJ').close();if(r)openWizard({asMe:false,dir:r.dir,rid:ed.j})});
+$('fJ').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const rid=ed.j,ids=[...$('jList').querySelectorAll('input:checked')].map(i=>i.value);if(!ids.length)return;
+ $('jGo').disabled=true;
+ const r=R.get(rid),old=ids.map(id=>seatOf(id,r?.dir)).filter(x=>x&&x[1].ride!==rid);
+ const m=await claim(rid,ids);
+ if(m){toast(m);updJ();return}
+ for(const [sid] of old)await w(()=>db.doc('seats/'+sid).delete());
+ $('dJ').close();render();toast(old.length?'Přesazeno.':'Hotovo, sedíte v autě.');
+});
+async function leave(sid){
+ const s=S.get(sid);if(!s)return;
+ if(!await w(()=>db.doc('seats/'+sid).delete()))return;
+ render();
+ toast(pname(s.person)+': vystoupeno z auta.',()=>w(()=>db.doc('seats/'+sid).set({ride:s.ride,person:s.person,n:s.n,created:Date.now()})));
+}
+
+/* ---------- události ---------- */
+document.addEventListener('click',e=>{
+ const st=e.target.closest('[data-step]');
+ if(st){const i=$(st.dataset.step),mn=+i.min,mx=+i.max;i.value=String(Math.min(mx,Math.max(mn,(Math.round(+i.value)||0)+ +st.dataset.d)));i.dispatchEvent(new Event('input',{bubbles:true}));return}
+ const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close();return}
+ const t=e.target.closest('[data-a]');if(!t)return;
+ const a=t.dataset.a,id=t.dataset.id;
+ if(a==='iam'){me=id;keep('hory-me',id);render()}
+ else if(a==='notme'){me=null;keep('hory-me',null);render()}
+ else if(a==='wizme')openWizard({asMe:true});
+ else if(a==='wiz')openWizard(id?{pid:id}:{asMe:true});
+ else if(a==='editride')openRide(id);
+ else if(a==='join')openJoin(id);
+ else if(a==='leave')leave(id);
+ else if(a==='go'){dir=t.dataset.d;keep('hory-dir',dir);draw();$('jizdy').scrollIntoView({block:'start'})}
+});
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
+$('tTam').addEventListener('click',()=>{dir='tam';keep('hory-dir',dir);draw()});
+$('tZpet').addEventListener('click',()=>{dir='zpet';keep('hory-dir',dir);draw()});
+const mainCta=()=>isMe()?openWizard({pid:me}):openWizard({asMe:true});
+$('cta1').addEventListener('click',mainCta);
+$('tund').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').hidden=true;if(f)f()});
+
+draw();
+
+/* ---------- data ---------- */
+(async()=>{
+ if(!self.firebase||!CFG){db=null;status('Databázi se nepodařilo načíst. Zkontroluj připojení a obnov stránku.');draw();return}
+ const timer=setTimeout(()=>{if(got.size<3)status('Data se zatím nedaří načíst. Zkus to za chvilku.')},10000);
+ try{firebase.initializeApp(CFG);db=firebase.firestore()}catch(e){clearTimeout(timer);db=null;status('Databázi se nepodařilo spustit.');draw();return}
+ const sub=(col,map,norm)=>db.collection(col).onSnapshot(s=>{
+  map.clear();s.docs.forEach(d=>{const v=d.data();if(v)map.set(d.id,norm(v))});
+  got.add(col);if(!s.metadata.fromCache)fresh.add(col);
+  if(got.size===3){clearTimeout(timer);if(canWrite)status('')}
+  render();
+ },()=>{clearTimeout(timer);status('Data teď nejsou dostupná.')});
+ sub('people',P,nP);sub('rides',R,nR);sub('seats',S,nS);
+})();
+}
+</script>
+
+</body>
+</html>
