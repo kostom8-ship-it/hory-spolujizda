@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{var t=localStorage.getItem("hory-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Spolujízda na hory</title>
 <meta name="description" content="Zapiš se za půl minuty. Řídíš? Nabídni místa. Neřídíš? Přisedni si.">
 <meta property="og:title" content="Kdo s kým frčí na hory · 28. 12. – 3. 1.">
@@ -20,7 +21,7 @@
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(44px,7vw,104px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .scroll{overflow-x:auto}
@@ -29,13 +30,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* hero */
 .hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 70%,#f4f7fa);color:var(--hink);overflow:hidden;min-height:clamp(600px,52vw,800px);color-scheme:light}
-.hin{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:14px max(4vw,16px) 0}
+.hero{display:flex;flex-direction:column}
+.hin{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;width:100%;max-width:1240px;margin:0 auto;padding:14px max(4vw,16px) 0}
 .hdr{display:flex;align-items:center;gap:10px;min-height:48px}
 .hdr{justify-content:center}
 .nav{display:flex;gap:32px;margin:0 auto}
 .nav a{color:var(--hink);text-decoration:none;font-size:15px;font-weight:700;padding:12px 0 6px;border-bottom:2px solid currentColor}
 .nav a:hover{color:var(--red)}
-.hc{max-width:620px;padding:clamp(40px,8vw,120px) 0 0}
+.hc{max-width:620px;margin-block:auto;padding:0 0 clamp(56px,6vw,88px)}
 .hin{position:relative}
 .badge{display:inline-block;color:var(--hink);font-size:15px;font-weight:700}
 @media(min-aspect-ratio:1/1){.badge{position:absolute;top:14px;left:max(4vw,16px);line-height:1.55;padding:12px 0 6px}}
@@ -51,7 +53,7 @@ h1 em{font-style:italic;color:var(--red)}
 .cta2:hover{background:#fff}
 .scene,.scene img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scene img{object-fit:cover;object-position:68% 30%}
-@media(max-aspect-ratio:1/1){.hero{min-height:max(600px,min(178vw,calc(100svh - 24px)))}.hc{margin:0 auto;text-align:center}.ctas{justify-content:center}.scene img{object-position:50% 100%}}
+@media(max-aspect-ratio:1/1){.hero{min-height:max(600px,min(178vw,calc(100svh - 24px)))}.hc{margin:0 auto;padding:clamp(28px,7vw,48px) 0 0;text-align:center}.ctas{justify-content:center}.scene img{object-position:50% 100%}}
 
 .sum{position:relative;z-index:2;max-width:1240px;margin:-28px auto 0;padding:0 max(4vw,16px)}
 .sumc{list-style:none;margin:0;background:var(--card);border-radius:28px;padding:26px 8px 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px;box-shadow:0 30px 60px -36px rgb(10 30 90/.7)}
@@ -93,7 +95,7 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .seg small{font-weight:600;opacity:.7;margin-left:6px}
 .day{margin-top:clamp(28px,4vw,44px)}
-.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
 .dh h3{margin:0;font:800 clamp(22px,2.6vw,28px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.015em}
 .dh h3 em{font-style:normal}
 .dh h3 small{display:inline-block;vertical-align:middle;font:700 13px/1 Inter,sans-serif;color:#fff;background:var(--red);border-radius:999px;padding:6px 10px;margin-left:10px}
@@ -146,7 +148,9 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .empty p{margin:0 0 6px;color:var(--mut)}
 
 /* timeline */
-.end{text-align:center;padding:clamp(48px,8vw,96px) 16px 24px}
+.end{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(8px,2vw,24px) 16px clamp(190px,23vw,330px)}
+.end::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:clamp(240px,32vw,460px);background:url(foot.webp) 60% 100%/cover no-repeat;opacity:.6;-webkit-mask-image:linear-gradient(transparent,rgb(0 0 0/.03) 12%,rgb(0 0 0/.12) 24%,rgb(0 0 0/.3) 38%,rgb(0 0 0/.55) 52%,rgb(0 0 0/.8) 66%,#000 80%);mask-image:linear-gradient(transparent,rgb(0 0 0/.03) 12%,rgb(0 0 0/.12) 24%,rgb(0 0 0/.3) 38%,rgb(0 0 0/.55) 52%,rgb(0 0 0/.8) 66%,#000 80%)}
+.dark-on .end::before{opacity:.3}
 .end p{margin:0;font:600 clamp(30px,5vw,52px)/1.05 Fraunces,Georgia,serif;color:var(--mut)}
 .end em{color:var(--ink)}
 .tl{--c:minmax(96px,170px) repeat(7,minmax(32px,1fr));margin-top:14px;background:var(--card);border-radius:24px;padding:8px 14px 12px;min-width:340px;box-shadow:0 1px 0 var(--line)}
@@ -244,6 +248,12 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
  .cta2{padding:0 16px;font-size:15px}
  .sumc li:nth-child(3){border-left:0}
 }
+.thm{position:absolute;z-index:2;top:14px;right:max(4vw,16px);width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.72);color:var(--hink);backdrop-filter:blur(6px);box-shadow:0 6px 18px -10px rgb(20 50 90/.5);transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .2s}
+.thm:hover{background:#fff;transform:rotate(-14deg)}
+.thm svg{width:20px;height:20px;fill:currentColor}
+.thm .moon{display:none}
+.dark-on .thm .sun{display:none}.dark-on .thm .moon{display:block}
+
 /* pohyb */
 .cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 .btn,.cta,.cta2,.chip,.seg button{transition:transform .18s cubic-bezier(.2,.7,.2,1),background-color .2s,box-shadow .2s}
@@ -295,6 +305,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
 <header class="hero" id="top">
  <div class="hin">
   <div class="hdr"><nav class="nav" aria-label="Sekce"><a href="#jizdy">Auta</a><a href="#kdo">Kdo kdy</a></nav></div>
+  <button class="thm" id="thm" type="button" aria-label="Přepnout světlý / tmavý režim"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg></button>
   <div class="hc">
    <span class="badge" id="cd">28. 12. – 3. 1.</span>
    <h1>Kdo s kým <em>frčí</em></h1>
@@ -632,6 +643,14 @@ async function claim(rid,ids){
  return '';
 }
 
+
+
+/* ---------- světlý / tmavý režim ---------- */
+const mqDark=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':mqDark.matches};
+const syncThm=()=>document.documentElement.classList.toggle('dark-on',isDark());
+$('thm').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('hory-theme',t)}catch(e){}syncThm()});
+mqDark.addEventListener?.('change',syncThm);syncThm();
 
 /* ---------- pohyb: plynulý scroll, odhalování, počítadla, konfety ---------- */
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
