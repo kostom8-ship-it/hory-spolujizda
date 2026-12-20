@@ -158,7 +158,7 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .end{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(90px,11vw,170px) 16px clamp(110px,13vw,200px)}
 .end::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:clamp(240px,32vw,460px);background:url(foot.webp) 60% 100%/cover no-repeat;opacity:.6;-webkit-mask-image:linear-gradient(transparent,rgb(0 0 0/.03) 12%,rgb(0 0 0/.12) 24%,rgb(0 0 0/.3) 38%,rgb(0 0 0/.55) 52%,rgb(0 0 0/.8) 66%,#000 80%);mask-image:linear-gradient(transparent,rgb(0 0 0/.03) 12%,rgb(0 0 0/.12) 24%,rgb(0 0 0/.3) 38%,rgb(0 0 0/.55) 52%,rgb(0 0 0/.8) 66%,#000 80%)}
 .dark-on .end::before{opacity:.3}
-.end p{margin:0;font:600 clamp(30px,5vw,52px)/1.05 Fraunces,Georgia,serif;color:var(--ink)}
+.end p{transition:opacity .35s ease,transform .35s ease;margin:0;font:600 clamp(30px,5vw,52px)/1.05 Fraunces,Georgia,serif;color:var(--ink)}
 .end em{color:var(--red)}
 .tl{--c:minmax(96px,170px) repeat(7,minmax(32px,1fr));margin-top:14px;background:var(--card);border-radius:24px;padding:8px 14px 12px;min-width:340px;box-shadow:0 1px 0 var(--line)}
 .tr{display:grid;grid-template-columns:var(--c);align-items:center;min-height:46px;border-top:1px solid var(--line)}
@@ -350,7 +350,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
  <div class="scroll"><div class="tl" id="tl"></div></div>
 </div></section>
 
-<footer class="end"><p>Ať je sněhu dost<br>a fronty na <em>lanovku</em> krátké.</p></footer>
+<footer class="end"><p id="quip">Ať je sněhu dost<br>a fronty na <em>lanovku</em> krátké.</p></footer>
 <div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button id="tund" hidden>Vrátit</button></div>
 
 <!-- průvodce: zapsat se -->
@@ -685,6 +685,12 @@ const syncThm=()=>document.documentElement.classList.toggle('dark-on',isDark());
 $('thm').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('hory-theme',t)}catch(e){}syncThm()});
 mqDark.addEventListener?.('change',syncThm);syncThm();
 
+/* ---------- hlášky ve footeru ---------- */
+const QUIPS=['Ať je sněhu dost<br>a fronty na <em>lanovku</em> krátké.','Hledá se Zuzka. Kdo ji najde,<br>má u Martina Panice <em>svařák</em>.','Doma tři vleky, metr umělého sněhu<br>a hodina <em>ve frontě</em>.','Slováci mají Tatry.<br>My máme Sněžku a <em>sebevědomí</em>.','Kynčl je staroněmecky „smělý rádce“.<br>Kudy na chatu, <em>rozhoduje on</em>.','Stačí na sjezdovce zavolat „Killere!“<br>a máme ji celou <em>pro sebe</em>.'];
+let qi=0;
+setInterval(()=>{const q=$('quip');if(!q||document.hidden)return;qi=(qi+1)%QUIPS.length;
+ if(calm()){q.innerHTML=QUIPS[qi];return}
+ q.style.opacity=0;q.style.transform='translateY(8px)';setTimeout(()=>{q.innerHTML=QUIPS[qi];q.style.opacity=1;q.style.transform='none'},360)},3000);
 /* ---------- pohyb: plynulý scroll, odhalování, počítadla, konfety ---------- */
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
