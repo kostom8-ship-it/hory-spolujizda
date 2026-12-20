@@ -56,7 +56,7 @@ h1 em{font-style:italic;color:var(--red)}
 @media(max-aspect-ratio:1/1){.hero{min-height:max(600px,min(178vw,calc(100svh - 24px)))}.hc{margin:0 auto;padding:clamp(28px,7vw,48px) 0 0;text-align:center}.ctas{justify-content:center}.scene img{object-position:50% 100%}}
 
 .sum{position:relative;z-index:2;max-width:1240px;margin:-28px auto 0;padding:0 max(4vw,16px)}
-.sumc{list-style:none;margin:0;background:var(--card);border-radius:28px;padding:26px 8px 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px;box-shadow:0 30px 60px -36px rgb(10 30 90/.7)}
+.sumc{list-style:none;margin:0;background:var(--card);border-radius:28px;padding:26px 8px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px;box-shadow:0 30px 60px -36px rgb(10 30 90/.7)}
 .sumc li{padding:0 clamp(14px,2.4vw,28px);border-left:1px solid var(--line)}
 .sumc li:first-child{border-left:0}
 .sumc b{display:block;font:600 clamp(44px,6.4vw,68px)/.9 Fraunces,Georgia,serif;letter-spacing:-.01em}
@@ -251,7 +251,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
  .ctas{gap:8px}
  .cta{padding-left:18px;gap:10px;font-size:15px}
  .cta2{padding:0 16px;font-size:15px}
- .sumc li:nth-child(3){border-left:0}
+ .sumc li:nth-child(3){border-left:0;grid-column:1/-1}
 }
 .thm{position:absolute;z-index:2;top:14px;right:max(4vw,16px);width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.72);color:var(--hink);backdrop-filter:blur(6px);box-shadow:0 6px 18px -10px rgb(20 50 90/.5);transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .2s}
 .thm:hover{background:#fff;transform:rotate(-14deg)}
@@ -322,7 +322,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
 </header>
 
 <section class="sum" aria-label="Souhrn"><ul class="sumc" id="stats">
- <li><b>–</b><span>nás jede</span></li><li><b>–</b><span>aut</span></li><li><b>–</b><span>stopuje tam / zpět</span></li><li><b>–</b><span>volných sedadel tam / zpět</span></li>
+ <li><b>–</b><span>nás jede</span></li><li><b>–</b><span>aut</span></li><li><b>–</b><span>volných sedadel tam / zpět</span></li>
 </ul><p class="st" id="st" role="status">Načítám…</p></section>
 
 <section class="band" id="meB"><div class="wrap rv" id="me"></div></section>
@@ -566,7 +566,7 @@ function drawStats(){
  const no=d=>[...P.keys()].filter(id=>stat(id,d).k==='none').reduce((a,id)=>a+sizeOf(P.get(id)),0);
  const fr=d=>[...R.entries()].filter(([,r])=>r.dir===d).reduce((a,[id])=>a+free(id),0);
  const nt=no('tam'),nz=no('zpet');
- const st=[[tot,kids?'nás jede, z toho '+kidsTxt(kids):'nás jede'],[drv,pl(drv,'auto','auta','aut')],[nt+' / '+nz,'stopuje tam / zpět',nt+nz>0],[fr('tam')+' / '+fr('zpet'),'volných sedadel tam / zpět']];
+ const st=[[tot,kids?'nás jede, z toho '+kidsTxt(kids):'nás jede'],[drv,pl(drv,'auto','auta','aut')],[fr('tam')+' / '+fr('zpet'),'volných sedadel tam / zpět']];
  $('stats').innerHTML=st.map(([b,s,h])=>'<li'+(h?' class="hot"':'')+'><b>'+esc(b)+'</b><span>'+esc(s)+'</span></li>').join('');
  if(!cntDone&&got.size>=3){cntDone=true;countUp($('stats'))}
 }
