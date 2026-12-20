@@ -218,6 +218,8 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
 .choice:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
 .choice:has(input:disabled){opacity:.42;cursor:not-allowed}
 #wSub:empty{display:none}
+.wstep.cmp .choices,.wstep.cmp #wzSame,.wstep.cmp #wzpD>:not(.two),.wstep.cmp #wzpR,.wstep.cmp .warn{display:none}
+.wstep.cmp #wzpD{padding:0;background:none}
 @media(max-width:480px){.choices{grid-template-columns:1fr}.choice{min-height:0;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.choice svg{grid-row:span 2;margin:0}}
 .panel{display:grid;gap:16px;padding:16px;border-radius:18px;background:var(--cabin)}
 .rlist{display:grid;gap:8px}
@@ -581,7 +583,7 @@ function drawMe(){
  const el=$('me');
  if(isMe()){
   const p=P.get(me);
-  el.innerHTML='<div class="me"><div><p class="hi">Čau, '+esc(disp(p))+'.</p><p class="when">Na horách '+esc(dl(p.arr))+' – '+esc(dl(p.lv))+(p.kids?' · s '+esc(kidsTxt(p.kids)):'')+' · <button class="link sm" data-a="notme">nejste to vy?</button></p><div class="chips">'+chip('tam')+chip('zpet')+'</div></div>'+(canWrite?'<button class="btn dark" data-a="wiz" data-id="'+esc(me)+'">Upravit</button>':'')+'</div>';
+  el.innerHTML='<div class="me"><div><p class="hi">Čau, '+esc(disp(p))+'.</p><p class="when">Na horách '+esc(dl(p.arr))+' – '+esc(dl(p.lv))+(p.kids?' · s '+esc(kidsTxt(p.kids)):'')+' · <button class="link sm" data-a="notme">nejste to vy?</button></p><div class="chips">'+(stat(me,'tam').k==='drive'&&stat(me,'zpet').k==='drive'?(()=>{const a=free(stat(me,'tam').id),b=free(stat(me,'zpet').id);return '<span class="chip"><svg><use href="#car"/></svg>Řídíte tam i zpět, volno '+(a===b?a:a+' / '+b)+'</span>'})():chip('tam')+chip('zpet'))+'</div></div>'+(canWrite?'<button class="btn dark" data-a="wiz" data-id="'+esc(me)+'">Upravit</button>':'')+'</div>';
   return;
  }
  const ids=[...P.keys()].sort(byName);
@@ -758,12 +760,13 @@ function showStep(s){
 }
 const backSame=()=>rv('wtc')==='drive';
 function stepUi(){
- const s=wz.s,last=s===3||(s===2&&backSame());
- $('wSub').textContent=s<2?STEPS[s][1]:s===2?(backSame()?'Řídíte tam i zpátky stejným autem.':'Jak se dostanete nahoru?'):'A jak dolů?';
- $('wProg').style.width=Math.round((s+1)/(backSame()&&s>=2?3:4)*100)+'%';
+ const s=wz.s,last=s===3;
+ $('wSub').textContent=s<2?STEPS[s][1]:s===2?(backSame()?'Zpátky pojedete stejným autem.':'Jak se dostanete nahoru?'):(backSame()?'Kdy a kam pojedete zpátky?':'A jak dolů?');
+ $('wProg').style.width=((s+1)*25)+'%';
+ document.querySelector('.wstep[data-s="3"]').classList.toggle('cmp',backSame());
  $('wNext').textContent=last?(wz.pid?'Uložit':'Hotovo, jedu!'):'Další';
 }
-function syncBack(){setR('wzc','drive');$('wzFrom').value=$('wtFrom').value;$('wzSeats').value=$('wtSeats').value;$('wzNote').value=$('wtNote').value;$('wzBox').checked=$('wtBox').checked;setR('wzCol',rv('wtCol'))}
+function syncBack(){setR('wzc','drive');if(!wz.zfEdit&&!driveOf(wz.pid,'zpet'))$('wzFrom').value=$('wtFrom').value;$('wzSeats').value=$('wtSeats').value;$('wzNote').value=$('wtNote').value;$('wzBox').checked=$('wtBox').checked;setR('wzCol',rv('wtCol'))}
 function updDays(){
  const arr=rv('wArr')||DAYS[0];
  if((rv('wLv')||DAYS[6])<arr)setR('wLv',arr);
@@ -814,7 +817,8 @@ $('fW').addEventListener('input',e=>{
 });
 $('fW').addEventListener('change',e=>{if(e.target.name==='wtCol'&&!driveOf(wz.pid,'zpet'))setR('wzCol',e.target.value);if(/^w[tz]c$/.test(e.target.name)){updDir(e.target.name.slice(0,2));stepUi()}});
 $('wBack').addEventListener('click',()=>showStep(Math.max(0,wz.s-1)));
-$('fW').addEventListener('submit',e=>{e.preventDefault();if($('wNext').disabled)return;if(wz.s===2&&backSame()){syncBack();saveWizard();return}if(wz.s<3)showStep(wz.s+1);else saveWizard()});
+$('fW').addEventListener('submit',e=>{e.preventDefault();if($('wNext').disabled)return;if(wz.s===2&&backSame())syncBack();if(wz.s<3)showStep(wz.s+1);else saveWizard()});
+$('wzFrom').addEventListener('input',()=>{wz.zfEdit=true});
 $('wzSame').addEventListener('click',()=>{$('wzFrom').value=$('wtFrom').value;$('wzSeats').value=$('wtSeats').value;$('wzNote').value=$('wtNote').value;$('wzBox').checked=$('wtBox').checked;setR('wzCol',rv('wtCol'));updDir('wz')});
 
 async function saveWizard(){
