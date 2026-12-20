@@ -78,12 +78,12 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 
 /* me */
 #meB{padding-bottom:0}
-.me{background:var(--card);border-radius:28px;padding:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;box-shadow:0 1px 0 var(--line)}
+.me{background:var(--card);border-radius:28px;padding:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:22px 32px;align-items:center;justify-content:space-between;box-shadow:0 1px 0 var(--line)}
 .me p{margin:0}
 .hi{font:600 clamp(34px,4.8vw,48px)/1 Fraunces,Georgia,serif;letter-spacing:-.01em}
-.when{color:var(--mut);margin-top:8px!important}
+.when{color:var(--mut);margin-top:14px!important}
 .link.sm{min-height:0;font-size:inherit;font-weight:600;color:var(--mut);text-decoration:underline;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .chip{min-height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;background:var(--cabin);border:0;font-weight:600;font-size:15px}
 .chip.no{background:var(--red);color:#fff}
 .chip svg{width:18px;height:18px;fill:currentColor}
@@ -152,8 +152,8 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .end{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(8px,2vw,24px) 16px clamp(190px,23vw,330px)}
 .end::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:clamp(240px,32vw,460px);background:url(foot.webp) 60% 100%/cover no-repeat;opacity:.6;-webkit-mask-image:linear-gradient(transparent,rgb(0 0 0/.03) 12%,rgb(0 0 0/.12) 24%,rgb(0 0 0/.3) 38%,rgb(0 0 0/.55) 52%,rgb(0 0 0/.8) 66%,#000 80%);mask-image:linear-gradient(transparent,rgb(0 0 0/.03) 12%,rgb(0 0 0/.12) 24%,rgb(0 0 0/.3) 38%,rgb(0 0 0/.55) 52%,rgb(0 0 0/.8) 66%,#000 80%)}
 .dark-on .end::before{opacity:.3}
-.end p{margin:0;font:600 clamp(30px,5vw,52px)/1.05 Fraunces,Georgia,serif;color:var(--mut)}
-.end em{color:var(--ink)}
+.end p{margin:0;font:600 clamp(30px,5vw,52px)/1.05 Fraunces,Georgia,serif;color:var(--ink)}
+.end em{color:var(--red)}
 .tl{--c:minmax(96px,170px) repeat(7,minmax(32px,1fr));margin-top:14px;background:var(--card);border-radius:24px;padding:8px 14px 12px;min-width:340px;box-shadow:0 1px 0 var(--line)}
 .tr{display:grid;grid-template-columns:var(--c);align-items:center;min-height:46px;border-top:1px solid var(--line)}
 .tr.hd{border:0;min-height:44px;font-size:13px;color:var(--mut);text-align:center;line-height:1.1}
@@ -215,6 +215,8 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
 .choice:has(input:checked){border-color:var(--red);background:var(--red);color:#fff}
 .choice:has(input:checked) span{color:#fff}
 .choice:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.choice:has(input:disabled){opacity:.42;cursor:not-allowed}
+#wSub:empty{display:none}
 @media(max-width:480px){.choices{grid-template-columns:1fr}.choice{min-height:0;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.choice svg{grid-row:span 2;margin:0}}
 .panel{display:grid;gap:16px;padding:16px;border-radius:18px;background:var(--cabin)}
 .rlist{display:grid;gap:8px}
@@ -712,7 +714,7 @@ const chipsHTML=name=>DAYS.map((d,i)=>{const t=dd(d);return '<label class="dc"><
 const swHTML=n=>COLS.map(([v,l])=>'<label class="sw" title="'+l+'"><input type="radio" name="'+n+'" id="'+n+'-'+v+'" value="'+v+'" aria-label="'+l+'"><span style="background:var(--'+v+')"></span></label>').join('');
 $('wtCols').innerHTML=swHTML('wtCol');$('wzCols').innerHTML=swHTML('wzCol');$('rCols').innerHTML=swHTML('rCol');
 $('wArr').innerHTML=chipsHTML('wArr');$('wLv').innerHTML=chipsHTML('wLv');$('rDays').innerHTML=chipsHTML('rDay');
-const STEPS=[['Kdo jede?','Klidně rovnou dva dospělí a děti.'],['Kdy?','Příjezd je cesta tam, odjezd cesta zpět.']];
+const STEPS=[['Kdo jede?',''],['Kdy?','Příjezd je cesta tam, odjezd cesta zpět.']];
 
 function openWizard(o){
  if(!db||got.size<3){toast('Ještě se načítají data.');return}
@@ -760,6 +762,7 @@ function updDays(){
 }
 const wSize=()=>[$('wN1').value.trim(),$('wN2').value.trim()].filter(Boolean).length+clamp($('wKids').value,0,6)||1;
 function updDir(x){
+ if(x==='wz'){const noCar=rv('wtc')==='ride';$('wzcD').disabled=noCar;$('wzcD').closest('label').querySelector('span').textContent=noCar?'tam jedete s někým':'beru další';if(noCar&&rv('wzc')==='drive')setR('wzc','ride')}
  const d=x==='wt'?'tam':'zpet',c=rv(x+'c');
  $(x+'pD').hidden=c!=='drive';$(x+'pR').hidden=c!=='ride';
  const ex=driveOf(wz.pid,d);
@@ -898,8 +901,8 @@ function openJoin(rid){
  $('jInfo').textContent='Řídí '+pname(r.driver)+' · '+dl(r.date)+(r.time?' v '+tm(r.time):'')+' · '+route(r);
  const ids=[...P.keys()].sort(byName);
  $('jList').innerHTML=ids.map(id=>{
-  const p=P.get(id),s=stat(id,r.dir),dis=s.k==='drive'||(s.k==='seat'&&s.id===rid);
-  const why=s.k==='drive'?'řídí':s.k==='seat'?(s.id===rid?'už tu sedí':'teď jede s '+pname(R.get(s.id)?.driver)+', přesedne'):'';
+  const p=P.get(id),s=stat(id,r.dir),back=r.dir==='tam'&&!!driveOf(id,'zpet'),dis=s.k==='drive'||(s.k==='seat'&&s.id===rid)||back;
+  const why=s.k==='drive'?'řídí':back?'zpět řídí vlastní auto':s.k==='seat'?(s.id===rid?'už tu sedí':'teď jede s '+pname(R.get(s.id)?.driver)+', přesedne'):'';
   return '<label class="chk"><input type="checkbox" id="j-'+esc(id)+'" value="'+esc(id)+'"'+(dis?' disabled':'')+(!dis&&id===me?' checked':'')+'><span>'+esc(disp(p))+(p.kids?' + '+esc(kidsTxt(p.kids)):'')+(why?'<small>'+esc(why)+'</small>':'')+'</span></label>';
  }).join('');
  updJ();$('dJ').showModal();
