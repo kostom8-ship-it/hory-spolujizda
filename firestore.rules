@@ -19,7 +19,9 @@ service cloud.firestore {
       allow read: if true;
       allow delete: if open();
       allow create, update: if open()
-        && request.resource.data.keys().hasOnly(['driver', 'dir', 'date', 'time', 'from', 'seats', 'note', 'created', 'lock'])
+        && request.resource.data.keys().hasOnly(['driver', 'dir', 'date', 'time', 'from', 'seats', 'note', 'box', 'color', 'created', 'lock'])
+        && (!('box' in request.resource.data) || request.resource.data.box is bool)
+        && (!('color' in request.resource.data) || request.resource.data.color in ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'])
         && request.resource.data.dir in ['tam', 'zpet']
         && request.resource.data.seats is int && request.resource.data.seats >= 1 && request.resource.data.seats <= 8
         && txt(request.resource.data, 'from', 60) && txt(request.resource.data, 'note', 140);
