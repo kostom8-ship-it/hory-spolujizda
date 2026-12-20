@@ -117,20 +117,21 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .cv{display:grid;justify-items:center;gap:8px;background:var(--cabin);border-radius:18px;padding:12px 10px 14px}
 .cv p{margin:0;font-size:14px;color:var(--mut);font-weight:600}
 .cv p b{color:var(--ink)}
-.car2{display:block;max-width:100%;height:auto;overflow:visible}
-.st2 rect{fill:var(--blue)}
-.st2 .bk{fill:#000;opacity:.2}
+.car2{display:block;max-width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 7px rgb(10 25 50/.28))}
+.cint{fill:light-dark(#e4ddd2,#3a4356)}.cdash{fill:light-dark(#cdc4b5,#2b3344)}.cwheel{stroke:light-dark(#3a3f4b,#c9d1dc)}
+.st2{--s:var(--blue)}.st2.drv{--s:var(--navy)}.st2.fam{--s:#46506a}.st2.over,.st2.new{--s:var(--red)}.st2.free{--s:#fffaf1}
+.st2 .cu,.st2 .hr{fill:var(--s)}
+.st2 .bk{fill:#000;opacity:.22}
 .st2 text{fill:#fff;font:800 11px Inter,sans-serif}
 .st2.kid text{font-size:9px;font-weight:700}
-.st2.kid rect:first-of-type{opacity:.75}
-.st2.drv rect:first-of-type{fill:var(--navy)}
-.st2.fam rect:first-of-type{fill:#46506a}
-.st2.free rect:first-of-type{fill:#fffaf1;stroke:var(--navy);stroke-width:1.5;stroke-dasharray:4 3}
-.st2.free .bk{opacity:.1}
+.st2.kid .cu{opacity:.8}
+.st2.free .cu{stroke:var(--navy);stroke-width:1.5;stroke-dasharray:4 3}
+.st2.free .bk{opacity:.08}
+.st2.free .hr{fill:#e4dccd}
 .st2.free text{fill:var(--navy);font-size:16px}
 .st2.free[data-a]{cursor:pointer}
-.st2.over rect:first-of-type{fill:var(--red)}
-.st2.new rect:first-of-type{fill:var(--red);stroke:var(--navy);stroke-width:2}
+.st2.free[data-a]:hover .cu{fill:#fff;stroke:var(--red)}
+.st2.new .cu{stroke:var(--navy);stroke-width:2}
 .st2.new text{fill:#fff}
 .here{font-weight:800;color:var(--blue);padding:0 4px}
 .pax{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
@@ -297,6 +298,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
 <circle cx="30" cy="43.5" r="8" fill="#161a22"/><circle cx="30" cy="43.5" r="3.4" fill="#cfd6e0"/>
 <circle cx="92" cy="43.5" r="8" fill="#161a22"/><circle cx="92" cy="43.5" r="3.4" fill="#cfd6e0"/>
 </symbol>
+ <defs><linearGradient id="cgSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".16" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset=".84" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient><linearGradient id="cgGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2230"/><stop offset=".5" stop-color="#3b4b63"/><stop offset="1" stop-color="#1a2230"/></linearGradient></defs>
  <symbol id="rbox" viewBox="0 0 24 24"><path d="M2.5 13.2C2.5 10 6.7 8 12 8s9.5 2 9.5 5.2v.8h-19zM4 15.5h16v1.8H4zm2 1.8h2v2H6zm10 0h2v2h-2z"/></symbol>
  <symbol id="seat" viewBox="0 0 24 24"><path d="M6 2.5h4.5A2.5 2.5 0 0 1 13 5v8.5h4.5A2.5 2.5 0 0 1 20 16v3.5h-2V22h-2v-2.5H8V22H6v-2.5A2.5 2.5 0 0 1 3.5 17V5A2.5 2.5 0 0 1 6 2.5z"/></symbol>
  <symbol id="train" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h12a3 3 0 0 1 3 3v10a3 3 0 0 1-2.6 3l2.1 3.5h-2.4l-2-3.5H8l-2 3.5H3.6L5.6 18A3 3 0 0 1 3 15V5a3 3 0 0 1 3-3zm0 3v6h12V5zm1.5 8.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol>
@@ -499,27 +501,42 @@ async function w(fn){
 
 /* ---------- auto shora ---------- */
 function carSVG(seats,color,rid){
- const N=Math.max(2,seats.length),cols=1+Math.ceil((N-2)/3);
- const H=128,L=110+46*cols,xw=54+46*cols,x0=46*cols-8;
- const xs=i=>38+(cols-1-i)*46;
- let s='<svg class="car2" width="'+Math.round(L*1.35)+'" height="'+Math.round((H+8)*1.35)+'" viewBox="0 -4 '+L+' '+(H+8)+'" role="img" aria-label="'+esc(seats.filter(x=>x.c.indexOf('free')<0).length+' obsazeno, '+seats.filter(x=>x.c.indexOf('free')>=0).length+' volno')+'">';
- s+='<g fill="#151a24"><rect x="44" y="-4" width="30" height="12" rx="4"/><rect x="44" y="'+(H-8)+'" width="30" height="12" rx="4"/><rect x="'+(L-78)+'" y="-4" width="30" height="12" rx="4"/><rect x="'+(L-78)+'" y="'+(H-8)+'" width="30" height="12" rx="4"/></g>';
- s+='<path style="fill:'+color+'" d="M26 4H'+(L-56)+'C'+(L-16)+' 4 '+L+' 28 '+L+' 64S'+(L-16)+' 124 '+(L-56)+' 124H26C12 124 4 114 4 100V28C4 14 12 4 26 4Z"/>';
- s+='<rect x="4" y="20" width="5" height="16" rx="2" fill="#ff6a5a"/><rect x="4" y="'+(H-36)+'" width="5" height="16" rx="2" fill="#ff6a5a"/>';
- s+='<rect x="'+(L-9)+'" y="20" width="6" height="16" rx="3" fill="#fff4c2"/><rect x="'+(L-9)+'" y="'+(H-36)+'" width="6" height="16" rx="3" fill="#fff4c2"/>';
- s+='<ellipse cx="'+(xw+4)+'" cy="2" rx="8" ry="4" style="fill:'+color+'"/><ellipse cx="'+(xw+4)+'" cy="'+(H-2)+'" rx="8" ry="4" style="fill:'+color+'"/>';
- s+='<rect x="20" y="14" width="'+(xw-18)+'" height="100" rx="16" style="fill:var(--cabin)"/>';
- s+='<path d="M'+(xw-2)+' 16C'+(xw+16)+' 34 '+(xw+16)+' 94 '+(xw-2)+' 112H'+(xw+8)+'C'+(xw+28)+' 94 '+(xw+28)+' 34 '+(xw+8)+' 16Z" fill="#cfe2ff" opacity=".9"/>';
- s+='<path d="M18 20C10 40 10 88 18 108" fill="none" stroke="#cfe2ff" stroke-width="5" stroke-linecap="round" opacity=".8"/>';
- s+='<path d="M'+(xw+34)+' 30C'+(L-26)+' 40 '+(L-26)+' 88 '+(xw+34)+' 98" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="2"/>';
- s+='<circle cx="'+(x0+48)+'" cy="39" r="9" fill="none" stroke="#14213d" stroke-width="3" opacity=".75"/>';
+ const N=Math.max(2,seats.length),rows=1+Math.ceil((N-2)/3);
+ const T=32,RW=44,cS=T,cE=T+RW*rows+16,L=cE+66,H=128;
+ const xs=i=>cE-16-RW*(i+1)+2;
+ const occ=seats.filter(x=>x.c.indexOf('free')<0).length;
+ let s='<svg class="car2" width="'+Math.round(L*1.3)+'" height="'+Math.round(H*1.3)+'" viewBox="0 0 '+L+' '+H+'" role="img" aria-label="'+esc(occ+' obsazeno, '+(seats.length-occ)+' volno')+'">';
+ // stín a kola
+  const ax=[44,L-60];s+='<g fill="#1b1f27">';ax.forEach(x=>{s+='<rect x="'+x+'" y="3" width="28" height="12" rx="4"/><rect x="'+x+'" y="'+(H-15)+'" width="28" height="12" rx="4"/>'});s+='</g>';
+ // karoserie
+ const body='M10 30C10 16 18 10 34 9L'+(L-62)+' 8C'+(L-24)+' 8 '+(L-6)+' 13 '+(L-4)+' 36C'+(L-2.5)+' 52 '+(L-2.5)+' 76 '+(L-4)+' 92C'+(L-6)+' 115 '+(L-24)+' 120 '+(L-62)+' 120L34 119C18 118 10 112 10 98Z';
+ s+='<path d="'+body+'" style="fill:'+color+'"/><path d="'+body+'" fill="url(#cgSh)"/>';
+ // zrcátka
+ s+='<g style="fill:'+color+'"><ellipse cx="'+(cE+6)+'" cy="6" rx="6" ry="3.6"/><ellipse cx="'+(cE+6)+'" cy="'+(H-6)+'" rx="6" ry="3.6"/></g><g fill="#000" opacity=".25"><ellipse cx="'+(cE+6)+'" cy="6" rx="6" ry="3.6"/><ellipse cx="'+(cE+6)+'" cy="'+(H-6)+'" rx="6" ry="3.6"/></g>';
+ // kapota: linky, světla
+ s+='<path d="M'+(cE+26)+' 34C'+(L-34)+' 38 '+(L-16)+' 44 '+(L-8)+' 50M'+(cE+26)+' 94C'+(L-34)+' 90 '+(L-16)+' 84 '+(L-8)+' 78" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.4"/>';
+ s+='<path d="M'+(L-22)+' 15C'+(L-12)+' 18 '+(L-7)+' 25 '+(L-5)+' 33L'+(L-9)+' 34C'+(L-12)+' 26 '+(L-17)+' 21 '+(L-25)+' 18Z" fill="#f6f1e2"/><path d="M'+(L-22)+' '+(H-15)+'C'+(L-12)+' '+(H-18)+' '+(L-7)+' '+(H-25)+' '+(L-5)+' '+(H-33)+'L'+(L-9)+' '+(H-34)+'C'+(L-12)+' '+(H-26)+' '+(L-17)+' '+(H-21)+' '+(L-25)+' '+(H-18)+'Z" fill="#f6f1e2"/>';
+ s+='<path d="M10.5 27C11 19 15 14 22 12.5L22.6 14.6C17 16 13.6 20 13 28ZM10.5 '+(H-27)+'C11 '+(H-19)+' 15 '+(H-14)+' 22 '+(H-12.5)+'L22.6 '+(H-14.6)+'C17 '+(H-16)+' 13.6 '+(H-20)+' 13 '+(H-28)+'Z" fill="#d8342c"/>';
+ // spáry dveří
+ let sp='';for(let i=0;i<=rows;i++){const x=cE-16-RW*i;sp+='M'+x+' 9.5V16M'+x+' '+(H-16)+'V'+(H-9.5)}
+ s+='<path d="'+sp+'" stroke="#000" stroke-opacity=".22" stroke-width="1.2"/>';
+ // sklo
+ s+='<path d="M'+cE+' 17C'+(cE+16)+' 18 '+(cE+24)+' 22 '+(cE+27)+' 32L'+(cE+27)+' 96C'+(cE+24)+' 106 '+(cE+16)+' 110 '+cE+' 111Z" fill="url(#cgGl)"/>';
+ s+='<path d="M'+cS+' 19C'+(cS-8)+' 20 '+(cS-12)+' 25 '+(cS-13)+' 34L'+(cS-13)+' 94C'+(cS-12)+' 103 '+(cS-8)+' 108 '+cS+' 109Z" fill="url(#cgGl)"/>';
+ s+='<path d="M'+(cE+8)+' 26L'+(cE+18)+' 30M'+(cS-5)+' 29L'+(cS-9)+' 34" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>';
+ // interiér
+ s+='<rect x="'+cS+'" y="17" width="'+(cE-cS)+'" height="94" rx="5" class="cint"/>';
+ s+='<rect x="'+(cE-14)+'" y="19" width="12" height="90" rx="4" class="cdash"/>';
+ s+='<ellipse cx="'+(cE-19)+'" cy="33" rx="3.2" ry="10" fill="none" class="cwheel" stroke-width="2.6"/>';
+ s+='<rect x="'+(xs(0)+2)+'" y="58" width="'+(RW-6)+'" height="12" rx="4" fill="#000" opacity=".08"/>';
  seats.forEach((st,k)=>{
-  let x,y;if(k<2){x=xs(0);y=[24,74][k]}else{const i=1+Math.floor((k-2)/3),j=(k-2)%3;x=xs(i);y=[8,49,90][j]}
+  let x,y;if(k<2){x=xs(0);y=[21,81][k]}else{const i=1+Math.floor((k-2)/3),j=(k-2)%3;x=xs(i);y=[20,51,82][j]}
   const fr=st.c.indexOf('free')>=0&&rid&&canWrite;
-  s+='<g class="st2 '+st.c+'" transform="translate('+x+' '+y+')"'+(fr?' data-a="join" data-id="'+esc(rid)+'"':'')+'><title>'+esc(st.l)+'</title><rect width="36" height="30" rx="8"/><rect class="bk" x="0" y="3" width="9" height="24" rx="4"/><text x="22.5" y="19" text-anchor="middle">'+esc(st.t)+'</text></g>';
+  s+='<g class="st2 '+st.c+'" transform="translate('+x+' '+y+')"'+(fr?' data-a="join" data-id="'+esc(rid)+'"':'')+'><title>'+esc(st.l)+'</title><rect class="hr" x="-3" y="8" width="5" height="10" rx="2"/><rect class="cu" width="34" height="26" rx="7"/><rect class="bk" x="0" y="1.5" width="9" height="23" rx="4"/><text x="21.5" y="17.5" text-anchor="middle">'+esc(st.t)+'</text></g>';
  });
  return s+'</svg>';
 }
+
 function partySeats(p,cls,first){
  const out=[];adultsOf(p).forEach((n,i)=>out.push({t:ini(n),c:i===0&&first?'drv':cls,l:(i===0&&first?'řidič ':'')+n}));
  for(let k=0;k<(p?.kids||0);k++)out.push({t:'dítě',c:cls+' kid',l:'dítě'});
