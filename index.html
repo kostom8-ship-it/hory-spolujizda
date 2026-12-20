@@ -158,7 +158,7 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .end{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(90px,11vw,170px) 16px clamp(110px,13vw,200px)}
 .end::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:clamp(240px,32vw,460px);background:url(foot.webp) 60% 100%/cover no-repeat;opacity:.6;-webkit-mask-image:linear-gradient(transparent,rgb(0 0 0/.03) 12%,rgb(0 0 0/.12) 24%,rgb(0 0 0/.3) 38%,rgb(0 0 0/.55) 52%,rgb(0 0 0/.8) 66%,#000 80%);mask-image:linear-gradient(transparent,rgb(0 0 0/.03) 12%,rgb(0 0 0/.12) 24%,rgb(0 0 0/.3) 38%,rgb(0 0 0/.55) 52%,rgb(0 0 0/.8) 66%,#000 80%)}
 .dark-on .end::before{opacity:.3}
-.end p{transition:opacity .35s ease,transform .35s ease;margin:0;font:600 clamp(30px,5vw,52px)/1.05 Fraunces,Georgia,serif;color:var(--ink)}
+.end p{margin:0;font:600 clamp(30px,5vw,52px)/1.05 Fraunces,Georgia,serif;color:var(--ink)}
 .end em{color:var(--red)}
 .tl{--c:minmax(96px,170px) repeat(7,minmax(32px,1fr));margin-top:14px;background:var(--card);border-radius:24px;padding:8px 14px 12px;min-width:340px;box-shadow:0 1px 0 var(--line)}
 .tr{display:grid;grid-template-columns:var(--c);align-items:center;min-height:46px;border-top:1px solid var(--line)}
@@ -223,6 +223,9 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
 .choice:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
 .choice:has(input:disabled){opacity:.42;cursor:not-allowed}
 #wSub:empty{display:none}
+.end .ql{display:block;transition:opacity .75s ease var(--d),transform .9s cubic-bezier(.16,.8,.2,1) var(--d),filter .75s ease var(--d)}
+.end p.out .ql{opacity:0;transform:translateY(-14px);filter:blur(8px)}
+.end p.pre .ql{opacity:0;transform:translateY(20px);filter:blur(8px);transition:none}
 .wstep.cmp .choices,.wstep.cmp #wzSame,.wstep.cmp #wzpD>:not(.two),.wstep.cmp #wzpR,.wstep.cmp .warn{display:none}
 .wstep.cmp #wzpD{padding:0;background:none}
 @media(max-width:480px){.choices{grid-template-columns:1fr}.choice{min-height:0;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.choice svg{grid-row:span 2;margin:0}}
@@ -639,7 +642,7 @@ function drawTL(){
  let h='<div class="tr hd"><span></span>'+DAYS.map(d=>{const t=dd(d);return '<span'+(d===today?' class="today"':'')+'>'+WD[t.getDay()]+'<b>'+t.getDate()+'.</b></span>'}).join('')+'</div>';
  const bd=(id,d)=>{const s=stat(id,d);return s.k==='drive'?'<i class="bd" title="řídí"><svg><use href="#car"/></svg></i>':s.k==='none'?'<i class="bd no" title="hledá odvoz">?</i>':'<i class="bd" title="'+(s.k==='own'?'vlastní cestou':'má odvoz')+'"><svg><use href="#ok"/></svg></i>'};
  h+=ids.map(id=>{const p=P.get(id),a=di(p.arr),l=Math.max(a,di(p.lv));
-  const nm=esc(disp(p))+(p.kids?'<small>+'+p.kids+'</small>':'')+(id===me?'<small>(vy)</small>':'');
+  const nm=esc(disp(p))+(p.kids?'<small>+ '+kidsIco(p.kids)+'</small>':'')+(id===me?'<small>(vy)</small>':'');
   return '<div class="tr">'+(canWrite?'<button class="nm" data-a="wiz" data-id="'+esc(id)+'">'+nm+'</button>':'<span class="nm">'+nm+'</span>')+'<span class="trk"></span><span class="bar" style="grid-column:'+(a+2)+'/'+(l+3)+';background:'+barBg(id)+'">'+bd(id,'tam')+bd(id,'zpet')+'</span></div>'}).join('');
  if(ids.length)h+='<div class="tr cnt"><span class="nm">Na horách</span>'+DAYS.map(d=>{let c=0;P.forEach(p=>{if(p.arr<=d&&d<=p.lv)c+=sizeOf(p)});return '<b>'+c+'</b>'}).join('')+'</div>';
  else h+='<p class="none" style="padding:8px 0 4px">Zatím se nikdo nezapsal.</p>';
@@ -686,11 +689,19 @@ $('thm').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.
 mqDark.addEventListener?.('change',syncThm);syncThm();
 
 /* ---------- hlášky ve footeru ---------- */
-const QUIPS=['Ať je sněhu dost<br>a fronty na <em>lanovku</em> krátké.','Hledá se Zuzka. Kdo ji najde,<br>má u Martina Panice <em>svařák</em>.','Doma tři vleky, metr umělého sněhu<br>a hodina <em>ve frontě</em>.','Slováci mají Tatry.<br>My máme Sněžku a <em>sebevědomí</em>.','Kynčl je staroněmecky „smělý rádce“.<br>Kudy na chatu, <em>rozhoduje on</em>.','Stačí na sjezdovce zavolat „Killere!“<br>a máme ji celou <em>pro sebe</em>.'];
+const QUIPS=['Ať je sněhu dost<br>a fronty na <em>lanovku</em> krátké.','Hledá se Zuzka. Kdo ji najde,<br>má u Martina Panice <em>svařák</em>.','Doma tři vleky, metr umělého sněhu<br>a hodina <em>ve frontě</em>.','Slováci mají Tatry.<br>My máme Sněžku a <em>sebevědomí</em>.','Kynčl je staroněmecky „smělý rádce“.<br>Kudy na chatu, <em>rozhoduje on</em>.'];
 let qi=0;
-setInterval(()=>{const q=$('quip');if(!q||document.hidden)return;qi=(qi+1)%QUIPS.length;
- if(calm()){q.innerHTML=QUIPS[qi];return}
- q.style.opacity=0;q.style.transform='translateY(8px)';setTimeout(()=>{q.innerHTML=QUIPS[qi];q.style.opacity=1;q.style.transform='none'},360)},3000);
+const qHTML=h=>h.split('<br>').map((l,k)=>'<span class="ql" style="--d:'+k*160+'ms">'+l+'</span>').join('');
+(()=>{const q=$('quip');if(q)q.innerHTML=qHTML(QUIPS[0])})();
+function nextQuip(){
+ const q=$('quip');if(!q)return;
+ if(document.hidden){setTimeout(nextQuip,4000);return}
+ qi=(qi+1)%QUIPS.length;
+ if(calm()){q.innerHTML=qHTML(QUIPS[qi]);setTimeout(nextQuip,4000);return}
+ q.classList.add('out');
+ setTimeout(()=>{q.classList.remove('out');q.classList.add('pre');q.innerHTML=qHTML(QUIPS[qi]);void q.offsetWidth;q.classList.remove('pre');setTimeout(nextQuip,4000+900)},950);
+}
+setTimeout(nextQuip,4000);
 /* ---------- pohyb: plynulý scroll, odhalování, počítadla, konfety ---------- */
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
