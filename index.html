@@ -242,6 +242,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
 .foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
 .foot .btn{min-width:110px;min-height:50px}
 .foot .del{margin-right:auto;color:var(--red);border-color:currentColor}
+@media(max-width:480px){.foot{flex-wrap:nowrap}.foot .btn{min-width:0;padding:0 16px;white-space:nowrap}}
 
 @media(max-width:600px){
  .sumc{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -351,7 +352,6 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
   <label class="f"><span>Dospělý 2 <span class="o">– nepovinné</span></span><input id="wN2" maxlength="30" autocomplete="off" placeholder="Partner, kamarád…"></label>
   <div class="f"><span id="wKidsL">Děti</span><div class="step"><button type="button" class="sb" data-step="wKids" data-d="-1" aria-label="Ubrat dítě">−</button><input id="wKids" type="number" min="0" max="6" value="0" inputmode="numeric" aria-labelledby="wKidsL"><button type="button" class="sb" data-step="wKids" data-d="1" aria-label="Přidat dítě">+</button></div></div>
   <label class="chk" id="wMeRow"><input type="checkbox" id="wMe" checked>Tohle jsem já</label>
-  <button type="button" class="link red" id="wDel" hidden>Smazat ze seznamu</button>
  </section>
 
  <section class="wstep" data-s="1" hidden>
@@ -397,7 +397,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
   <p class="warn" id="wzWarn"></p>
  </section>
 
- <div class="foot"><button type="button" class="btn ghost" id="wBack">Zpět</button><button type="submit" class="btn dark" id="wNext">Další</button></div>
+ <div class="foot"><button type="button" class="btn ghost del" id="wDel" hidden>Smazat ze seznamu</button><button type="button" class="btn ghost" id="wBack">Zpět</button><button type="submit" class="btn dark" id="wNext">Další</button></div>
 </form></dialog>
 
 <!-- úprava jízdy -->
@@ -749,6 +749,7 @@ function showStep(s){
  $('wSub').textContent=s<2?STEPS[s][1]:s===2?'Jak se dostanete nahoru?':'A jak dolů?';
  $('wProg').style.width=((s+1)*25)+'%';
  $('wBack').hidden=s===0;
+ $('wDel').hidden=!wz.pid||s!==0;
  $('wNext').textContent=s===3?(wz.pid?'Uložit':'Hotovo, jedu!'):'Další';
  if(s===1)updDays();
  if(s>=2)updDir(s===2?'wt':'wz');
