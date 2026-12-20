@@ -689,7 +689,7 @@ $('thm').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.
 mqDark.addEventListener?.('change',syncThm);syncThm();
 
 /* ---------- hlášky ve footeru ---------- */
-const QUIPS=['Ať je sněhu dost<br>a fronty na <em>lanovku</em> krátké.','Hledá se Zuzka. Kdo ji najde,<br>má u Martina Panice <em>svařák</em>.','Doma tři vleky, metr umělého sněhu<br>a hodina <em>ve frontě</em>.','Slováci mají Tatry.<br>My máme Sněžku a <em>sebevědomí</em>.','Kynčl je staroněmecky „smělý rádce“.<br>Kudy na chatu, <em>rozhoduje on</em>.'];
+const QUIPS=['Ať je sněhu dost<br>a fronty na <em>lanovku</em> krátké.','Hledá se Zuzka. Kdo ji najde,<br>má u Martina Panice <em>svařák</em>.','Doma tři vleky, metr umělého sněhu<br>a hodina <em>ve frontě</em>.','Slováci mají Tatry.<br>My máme Sněžku a <em>sebevědomí</em>.','Kynčl je staroněmecky „smělý rádce“.<br>Kudy na chatu, <em>rozhoduje on/ona</em>.'];
 let qi=0;
 const qHTML=h=>h.split('<br>').map((l,k)=>'<span class="ql" style="--d:'+k*160+'ms">'+l+'</span>').join('');
 (()=>{const q=$('quip');if(q)q.innerHTML=qHTML(QUIPS[0])})();
