@@ -244,6 +244,30 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
  .cta2{padding:0 16px;font-size:15px}
  .sumc li:nth-child(3){border-left:0}
 }
+/* pohyb */
+.cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.btn,.cta,.cta2,.chip,.seg button{transition:transform .18s cubic-bezier(.2,.7,.2,1),background-color .2s,box-shadow .2s}
+.btn:active,.cta:active,.cta2:active,.chip:active{transform:scale(.96)}
+.cta i{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cta:hover i{transform:rotate(90deg)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes kb{from{transform:scale(1.1);filter:blur(8px) saturate(.6)}}
+@media(prefers-reduced-motion:no-preference){
+ .scene img{animation:kb 2.2s cubic-bezier(.16,.8,.2,1) both}
+ .hc h1{animation:rise 1s .15s cubic-bezier(.16,.8,.2,1) both}
+ .hc .ctas{animation:rise 1s .35s cubic-bezier(.16,.8,.2,1) both}
+ .badge,.nav{animation:fade 1s .55s both}
+ .sum{animation:rise 1s .5s cubic-bezier(.16,.8,.2,1) both}
+ .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,.8,.2,1)}
+ .rv.in{opacity:1;transform:none}
+ .stg .ride,.stg .dh,.stg .tr{animation:rise .75s cubic-bezier(.16,.8,.2,1) both}
+ .stg .day:nth-child(2) .dh,.stg .ride:nth-child(2),.stg .tr:nth-child(2){animation-delay:.08s}
+ .stg .ride:nth-child(3),.stg .tr:nth-child(3){animation-delay:.16s}
+ .stg .ride:nth-child(4),.stg .tr:nth-child(4),.stg .day:nth-child(3) .dh{animation-delay:.24s}
+ .stg .ride:nth-child(n+5),.stg .tr:nth-child(n+5){animation-delay:.32s}
+ .stg .tr:nth-child(n+7){animation-delay:.4s}
+}
 </style>
 </head>
 <body>
@@ -284,9 +308,9 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
  <li><b>–</b><span>nás jede</span></li><li><b>–</b><span>aut</span></li><li><b>–</b><span>stopuje tam / zpět</span></li><li><b>–</b><span>volných sedadel tam / zpět</span></li>
 </ul><p class="st" id="st" role="status">Načítám…</p></section>
 
-<section class="band" id="meB"><div class="wrap" id="me"></div></section>
+<section class="band" id="meB"><div class="wrap rv" id="me"></div></section>
 
-<section class="band" id="jizdy"><div class="wrap">
+<section class="band" id="jizdy"><div class="wrap rv">
  <div class="sh">
   <h2>Auta</h2>
   <div class="seg" role="group" aria-label="Směr jízdy"><button id="tTam" aria-pressed="true">Tam<small id="cTam"></small></button><button id="tZpet" aria-pressed="false">Zpět<small id="cZpet"></small></button></div>
@@ -294,7 +318,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
  <div id="rides"><p class="none">Načítám jízdy…</p></div>
 </div></section>
 
-<section class="band" id="kdo"><div class="wrap">
+<section class="band" id="kdo"><div class="wrap rv">
  <div class="sh"><h2>Kdo kdy</h2></div>
  <div class="scroll"><div class="tl" id="tl"></div></div>
 </div></section>
@@ -511,6 +535,7 @@ function drawStats(){
  const nt=no('tam'),nz=no('zpet');
  const st=[[tot,kids?'nás jede, z toho '+kidsTxt(kids):'nás jede'],[drv,pl(drv,'auto','auta','aut')],[nt+' / '+nz,'stopuje tam / zpět',nt+nz>0],[fr('tam')+' / '+fr('zpet'),'volných sedadel tam / zpět']];
  $('stats').innerHTML=st.map(([b,s,h])=>'<li'+(h?' class="hot"':'')+'><b>'+esc(b)+'</b><span>'+esc(s)+'</span></li>').join('');
+ if(!cntDone&&got.size>=3){cntDone=true;countUp($('stats'))}
 }
 function chip(d){
  const s=stat(me,d),w=d==='tam'?'Tam':'Zpět';
@@ -605,6 +630,45 @@ async function claim(rid,ids){
  for(const id of ids){if(!await w(()=>db.collection('seats').doc().set({ride:rid,person:id,n:sizeOf(P.get(id)),created:Date.now()}))){unlock();return 'Nepodařilo se přisednout.'}}
  unlock();
  return '';
+}
+
+
+/* ---------- pohyb: plynulý scroll, odhalování, počítadla, konfety ---------- */
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function glide(y){
+ if(calm()){scrollTo(0,y);return}
+ const sy=scrollY,dy=y-sy,dur=Math.min(1700,750+Math.abs(dy)*.45),t0=performance.now();let stop=false;
+ const halt=()=>{stop=true};addEventListener('wheel',halt,{once:true,passive:true});addEventListener('touchstart',halt,{once:true,passive:true});
+ (function f(t){if(stop)return;const k=Math.min(1,(t-t0)/dur);scrollTo(0,sy+dy*ease(k));if(k<1)requestAnimationFrame(f);else{removeEventListener('wheel',halt);removeEventListener('touchstart',halt)}})(t0);
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a)return;
+ const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;
+ e.preventDefault();glide(el.getBoundingClientRect().top+scrollY-16);
+});
+var cntDone=false;
+function countUp(root){
+ if(calm())return;
+ root.querySelectorAll('b').forEach(b=>{const fin=b.textContent;const nums=fin.match(/\d+/g);if(!nums)return;const t0=performance.now(),dur=1100;
+  (function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);let i=0;b.textContent=fin.replace(/\d+/g,()=>Math.round(+nums[i++]*e));if(k<1)requestAnimationFrame(f);else b.textContent=fin})(t0)});
+}
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;io.unobserve(el);el.classList.add('in','stg');setTimeout(()=>el.classList.remove('stg'),1800)}),{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+function confetti(){
+ if(calm())return;
+ const c=document.createElement('canvas'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;
+ c.className='cf';c.width=W*dpr;c.height=H*dpr;document.body.appendChild(c);
+ const x=c.getContext('2d');x.scale(dpr,dpr);
+ const cols=['#c4392d','#2c7a58','#86b6e2','#13213a','#d39a36','#e8553f'],P=[];
+ for(let i=0;i<170;i++){const s=i%2;P.push({x:s?W+10:-10,y:H*(.55+Math.random()*.3),vx:(s?-1:1)*(5+Math.random()*10),vy:-(9+Math.random()*13),r:Math.random()*6,vr:(Math.random()-.5)*.35,w:6+Math.random()*6,h:9+Math.random()*9,c:cols[i%cols.length]})}
+ const t0=performance.now();
+ (function f(t){x.clearRect(0,0,W,H);let live=0;
+  for(const p of P){p.vy+=.32;p.vx*=.987;p.vy*=.987;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y>H+30)continue;live++;
+   x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*(.3+.7*Math.abs(Math.cos(p.r*1.7))));x.restore()}
+  if(live&&t-t0<6500)requestAnimationFrame(f);else c.remove()})(t0);
 }
 
 /* ---------- průvodce ---------- */
@@ -731,7 +795,7 @@ async function saveWizard(){
   }
  }
  $('dW').close();render();
- toast(notes.length?notes.join(' '):isNew?'Jste na seznamu. Paráda!':'Uloženo.');
+ toast(notes.length?notes.join(' '):isNew?'Jste na seznamu. Paráda!':'Uloženo.');if(isNew)confetti();
 }
 $('wDel').addEventListener('click',async()=>{
  const b=$('wDel'),id=wz.pid;if(!id)return;
@@ -814,7 +878,7 @@ $('fJ').addEventListener('submit',async e=>{
  const m=await claim(rid,ids);
  if(m){toast(m);updJ();return}
  for(const [sid] of old)await w(()=>db.doc('seats/'+sid).delete());
- $('dJ').close();render();toast(old.length?'Přesazeno.':'Hotovo, sedíte v autě.');
+ $('dJ').close();render();toast(old.length?'Přesazeno.':'Hotovo, sedíte v autě.');confetti();
 });
 async function leave(sid){
  const s=S.get(sid);if(!s)return;
