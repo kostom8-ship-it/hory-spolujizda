@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav{display:flex;gap:32px;margin:0 auto}
 .nav a{color:var(--hink);text-decoration:none;font-size:15px;font-weight:700;padding:12px 0 6px;border-bottom:2px solid currentColor}
 .nav a:hover{color:var(--red)}
-.hc{max-width:620px;margin-block:auto;padding:0 0 clamp(56px,6vw,88px)}
+.hc{max-width:620px;margin-block:auto;padding:0 0 clamp(150px,16vw,260px)}
 .hin{position:relative}
 .badge{display:inline-block;color:var(--hink);font-size:15px;font-weight:700}
 @media(min-aspect-ratio:1/1){.badge{position:absolute;top:14px;left:max(4vw,16px);line-height:1.55;padding:12px 0 6px}}
@@ -309,7 +309,7 @@ input,select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-r
   <div class="hc">
    <span class="badge" id="cd">28. 12. – 3. 1.</span>
    <h1>Kdo s kým <em>frčí</em></h1>
-   <div class="ctas"><button class="cta" id="cta1"><span id="cta1t">Jedu taky</span><i aria-hidden="true">+</i></button><a class="cta2" href="#jizdy">Kouknout na auta</a></div>
+   <div class="ctas"><button class="cta" id="cta1"><span id="cta1t">Přidat vůz</span><i aria-hidden="true">+</i></button><a class="cta2" href="#jizdy">Kouknout na auta</a></div>
   </div>
  </div>
 <picture class="scene"><source media="(max-aspect-ratio:1/1)" srcset="hero-m.webp" width="1080" height="1944"><img src="hero.webp" width="2400" height="1357" alt="" fetchpriority="high" decoding="async"></picture>
@@ -616,7 +616,7 @@ function draw(){
  drawCd();
  $('tTam').setAttribute('aria-pressed',dir==='tam');$('tZpet').setAttribute('aria-pressed',dir==='zpet');
  const ok=db&&got.size===3;
- $('cta1t').textContent=isMe()?'Naše cesta':'Jedu taky';
+ $('cta1t').textContent=isMe()?'Naše cesta':'Přidat vůz';
  if(!ok){if(db===null)$('rides').innerHTML='<p class="none">Jízdy se ukážou, až se stránka připojí ke sdíleným datům.</p>';return}
  drawStats();drawMe();drawRides();drawTL();
  if($('dJ').open)updJ();
