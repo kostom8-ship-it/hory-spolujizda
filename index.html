@@ -14,7 +14,7 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#eef4f9,#0d1828);--ink:light-dark(#13213a,#eef3f8);--mut:light-dark(#5b6a7e,#a3b1c4);--card:light-dark(#ffffff,#152338);--line:light-dark(#d3dfeb,#263a55);
---red:light-dark(#c4392d,#e8553f);--green:light-dark(#2c7a58,#4fb486);--blue:light-dark(#3f83c4,#7ab0e6);--cabin:light-dark(#e2edf7,#1c2f48);--navy:#13213a;--sky1:#86b6e2;--sky2:#d2e4f2;--hink:#13213a;
+--red:light-dark(#c4392d,#e8553f);--green:light-dark(#2c7a58,#4fb486);--blue:light-dark(#3f83c4,#7ab0e6);--cabin:light-dark(#e2edf7,#1c2f48);--navy:#13213a;--nocar:light-dark(#d3dce6,#2f3f56);--sky1:#86b6e2;--sky2:#d2e4f2;--hink:#13213a;
 --c1:#22397c;--c2:#2c7a58;--c3:#6c819e;--c4:#d39a36;--c5:#c4392d;--c6:#1d2330;--c7:#b8c2cf;--c8:#4a8fd0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -161,8 +161,8 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .tr.hd .today b{color:var(--red)}
 .trk{grid-column:2/-1;grid-row:1;align-self:stretch;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 1px),var(--line) calc(100%/7 - 1px) calc(100%/7))}
 .bar{grid-row:1;height:28px;margin:0 2px;border-radius:999px;background:var(--red);display:flex;align-items:center;justify-content:space-between;padding:0 3px}
-.bd{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.25);color:#fff;font-style:normal;font-weight:800;font-size:14px}
-.bd.no{background:#fff;color:var(--red)}
+.bd{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgb(0 0 0/.22);color:#fff;font-style:normal;font-weight:800;font-size:14px}
+.bd.no{background:#fff;color:var(--red);box-shadow:0 0 0 1px rgb(0 0 0/.08)}
 .bd svg{width:15px;height:15px;fill:#fff}
 .nm{grid-row:1;grid-column:1;display:flex;align-items:center;flex-wrap:wrap;text-align:left;border:0;background:none;min-height:44px;padding:0 8px 0 0;font-weight:700;overflow-wrap:anywhere;line-height:1.2}
 .nm small{font-weight:400;color:var(--mut);margin-left:4px}
@@ -475,6 +475,8 @@ const byName=(a,b)=>pname(a).localeCompare(pname(b),'cs');
 const defCol=id=>id?'c'+(1+[...String(id)].reduce((a,c)=>a+c.charCodeAt(0),0)%5):'c4';
 const cc=id=>'var(--'+defCol(id)+')';
 const colOf=r=>r.color?'var(--'+r.color+')':cc(r.driver);
+const carColIn=(id,d)=>{const dr=driveOf(id,d);if(dr)return colOf(dr[1]);const st=seatOf(id,d),r=st&&R.get(st[1].ride);return r?colOf(r):''};
+const barBg=id=>{const n='var(--nocar)',t=carColIn(id,'tam')||n,z=carColIn(id,'zpet')||n;return t===z?t:'linear-gradient(90deg,'+t+' 30%,'+z+' 70%)'};
 const COLS=[['c1','tmavě modrá'],['c2','zelená'],['c3','šedá'],['c4','žlutá'],['c5','červená'],['c6','černá'],['c7','stříbrná'],['c8','světle modrá']];
 const driveOf=(pid,d)=>pid?[...R.entries()].find(([,r])=>r.driver===pid&&r.dir===d):undefined;
 const seatOf=(pid,d)=>pid?[...S.entries()].find(([,s])=>s.person===pid&&R.get(s.ride)?.dir===d):undefined;
@@ -626,7 +628,7 @@ function drawTL(){
  const bd=(id,d)=>{const s=stat(id,d);return s.k==='drive'?'<i class="bd" title="řídí"><svg><use href="#car"/></svg></i>':s.k==='none'?'<i class="bd no" title="hledá odvoz">?</i>':'<i class="bd" title="'+(s.k==='own'?'vlastní cestou':'má odvoz')+'"><svg><use href="#ok"/></svg></i>'};
  h+=ids.map(id=>{const p=P.get(id),a=di(p.arr),l=Math.max(a,di(p.lv));
   const nm=esc(disp(p))+(p.kids?'<small>+'+p.kids+'</small>':'')+(id===me?'<small>(vy)</small>':'');
-  return '<div class="tr">'+(canWrite?'<button class="nm" data-a="wiz" data-id="'+esc(id)+'">'+nm+'</button>':'<span class="nm">'+nm+'</span>')+'<span class="trk"></span><span class="bar" style="grid-column:'+(a+2)+'/'+(l+3)+'">'+bd(id,'tam')+bd(id,'zpet')+'</span></div>'}).join('');
+  return '<div class="tr">'+(canWrite?'<button class="nm" data-a="wiz" data-id="'+esc(id)+'">'+nm+'</button>':'<span class="nm">'+nm+'</span>')+'<span class="trk"></span><span class="bar" style="grid-column:'+(a+2)+'/'+(l+3)+';background:'+barBg(id)+'">'+bd(id,'tam')+bd(id,'zpet')+'</span></div>'}).join('');
  if(ids.length)h+='<div class="tr cnt"><span class="nm">Na horách</span>'+DAYS.map(d=>{let c=0;P.forEach(p=>{if(p.arr<=d&&d<=p.lv)c+=sizeOf(p)});return '<b>'+c+'</b>'}).join('')+'</div>';
  else h+='<p class="none" style="padding:8px 0 4px">Zatím se nikdo nezapsal.</p>';
  $('tl').innerHTML=h;
