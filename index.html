@@ -82,6 +82,7 @@ h2{font:600 clamp(44px,7vw,72px)/.95 Fraunces,Georgia,serif;margin:0;letter-spac
 .me p{margin:0}
 .hi{font:600 clamp(34px,4.8vw,48px)/1 Fraunces,Georgia,serif;letter-spacing:-.01em}
 .when{color:var(--mut);margin-top:14px!important}
+.me .hi+p{margin-top:14px;color:var(--mut)}
 .link.sm{min-height:0;font-size:inherit;font-weight:600;color:var(--mut);text-decoration:underline;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .chip{min-height:40px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:999px;background:var(--cabin);border:0;font-weight:600;font-size:15px}
@@ -738,6 +739,7 @@ function openWizard(o){
   wz.pre[x]=(o.dir===d&&o.rid)?o.rid:(es?.[1].ride||'');
   $(x+'List').innerHTML='';
  }
+ if(o.drive&&!p)setR('wtc','drive');
  showStep(0);
  $('dW').showModal();
 }
@@ -746,16 +748,22 @@ function showStep(s){
  document.querySelectorAll('#fW .wstep').forEach(e=>{e.hidden=+e.dataset.s!==s});
  const arr=rv('wArr')||DAYS[0],lv=rv('wLv')||DAYS[6];
  $('wT').textContent=s===2?'Cesta tam · '+dl(arr):s===3?'Cesta zpět · '+dl(lv):STEPS[s][0];
- $('wSub').textContent=s<2?STEPS[s][1]:s===2?'Jak se dostanete nahoru?':'A jak dolů?';
- $('wProg').style.width=((s+1)*25)+'%';
+ stepUi();
  $('wBack').hidden=s===0;
  $('wDel').hidden=!wz.pid||s!==0;
- $('wNext').textContent=s===3?(wz.pid?'Uložit':'Hotovo, jedu!'):'Další';
  if(s===1)updDays();
  if(s>=2)updDir(s===2?'wt':'wz');
  validate();
  $('dW').scrollTop=0;
 }
+const backSame=()=>rv('wtc')==='drive';
+function stepUi(){
+ const s=wz.s,last=s===3||(s===2&&backSame());
+ $('wSub').textContent=s<2?STEPS[s][1]:s===2?(backSame()?'Řídíte tam i zpátky stejným autem.':'Jak se dostanete nahoru?'):'A jak dolů?';
+ $('wProg').style.width=Math.round((s+1)/(backSame()&&s>=2?3:4)*100)+'%';
+ $('wNext').textContent=last?(wz.pid?'Uložit':'Hotovo, jedu!'):'Další';
+}
+function syncBack(){setR('wzc','drive');$('wzFrom').value=$('wtFrom').value;$('wzSeats').value=$('wtSeats').value;$('wzNote').value=$('wtNote').value;$('wzBox').checked=$('wtBox').checked;setR('wzCol',rv('wtCol'))}
 function updDays(){
  const arr=rv('wArr')||DAYS[0];
  if((rv('wLv')||DAYS[6])<arr)setR('wLv',arr);
@@ -804,9 +812,9 @@ $('fW').addEventListener('input',e=>{
  if(wz.s>=2&&!/r$/.test(n))updDir(wz.s===2?'wt':'wz');
  validate();
 });
-$('fW').addEventListener('change',e=>{if(e.target.name==='wtCol'&&!driveOf(wz.pid,'zpet'))setR('wzCol',e.target.value);if(/^w[tz]c$/.test(e.target.name))updDir(e.target.name.slice(0,2))});
+$('fW').addEventListener('change',e=>{if(e.target.name==='wtCol'&&!driveOf(wz.pid,'zpet'))setR('wzCol',e.target.value);if(/^w[tz]c$/.test(e.target.name)){updDir(e.target.name.slice(0,2));stepUi()}});
 $('wBack').addEventListener('click',()=>showStep(Math.max(0,wz.s-1)));
-$('fW').addEventListener('submit',e=>{e.preventDefault();if($('wNext').disabled)return;if(wz.s<3)showStep(wz.s+1);else saveWizard()});
+$('fW').addEventListener('submit',e=>{e.preventDefault();if($('wNext').disabled)return;if(wz.s===2&&backSame()){syncBack();saveWizard();return}if(wz.s<3)showStep(wz.s+1);else saveWizard()});
 $('wzSame').addEventListener('click',()=>{$('wzFrom').value=$('wtFrom').value;$('wzSeats').value=$('wtSeats').value;$('wzNote').value=$('wtNote').value;$('wzBox').checked=$('wtBox').checked;setR('wzCol',rv('wtCol'));updDir('wz')});
 
 async function saveWizard(){
@@ -948,7 +956,7 @@ document.addEventListener('click',e=>{
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 $('tTam').addEventListener('click',()=>{dir='tam';keep('hory-dir',dir);draw()});
 $('tZpet').addEventListener('click',()=>{dir='zpet';keep('hory-dir',dir);draw()});
-const mainCta=()=>isMe()?openWizard({pid:me}):openWizard({asMe:true});
+const mainCta=()=>isMe()?openWizard({pid:me}):openWizard({asMe:true,drive:true});
 $('cta1').addEventListener('click',mainCta);
 $('tund').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').hidden=true;if(f)f()});
 
